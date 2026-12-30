@@ -21,7 +21,7 @@ The *Nachweis* is included, but it is not the main message: other products alrea
 - Save a posting in **under 10 seconds**; mark an application as sent with **one tap**.
 - "Today" shows **one main action**, not a crowded dashboard.
 - Swipe to decide, undo always, tap a requirement to see its source sentence.
-- Works one-handed, on a phone, with a poor connection.
+- Excellent on the computer and on the phone alike. On a computer it uses the space, the mouse and the keyboard; on a phone it works one-handed, with a poor connection.
 - Motivate without guilt: "Shall we move the date?", never "You lost your streak".
 
 ## Languages

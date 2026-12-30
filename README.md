@@ -2,7 +2,7 @@
 
 **Know which jobs you can really get in Germany, apply without losing track, and turn what you are missing into a plan.**
 
-A mobile-first job search copilot for international professionals. The name comes from the German *klopfen*, to knock on a door.
+A job search copilot for international professionals, on the computer and on the phone. The name comes from the German *klopfen*, to knock on a door.
 
 | Which jobs fit me? | Why not this one? | What do I do today? | Where is everything? |
 |---|---|---|---|

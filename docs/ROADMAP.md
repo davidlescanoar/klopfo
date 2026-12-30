@@ -4,7 +4,7 @@
 See [PROTOTYPE.md](PROTOTYPE.md).
 
 ## Stage 1: a tool used every day
-- Mobile web app: tracker, imports (Markdown, Excel, CSV), paste a link, duplicates, tagged documents, Nachweis as PDF, Excel and CSV.
+- Web app for computer and phone: tracker, imports (Markdown, Excel, CSV), paste a link, duplicates, tagged documents, Nachweis as PDF, Excel and CSV.
 - "Can I get in?" with real analysis and evals.
 - Login, per-user isolation, export and account deletion from the first backend commit.
 - **Done when** it replaces the spreadsheets for two weeks, and language and degree requirements are right in at least 90 % of 50 hand-checked postings.

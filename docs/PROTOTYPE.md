@@ -4,7 +4,7 @@
 **Test:** someone who does not work in IT understands it without an explanation.
 
 ## Scope
-- Next.js + TypeScript in `web/`, mobile first, so the screens can become the real app.
+- Next.js + TypeScript in `web/`, designed for computer and phone alike, so the screens can become the real app.
 - Fictional data in local typed fixtures. No backend, login, AI calls or analytics.
 - Interface in Spanish, English and German, with copy in translation files from the start.
 - Reachable from a phone on the same Wi-Fi.
@@ -43,12 +43,12 @@ Bottom bar on mobile, sidebar on desktop: **Today · Can I get in? · Applicatio
 - Before using an invented company name, check that it is not an obvious real employer.
 
 ## Quality bar
-- Good at 390 px and at desktop width; light and dark; keyboard and screen-reader usable; touch targets of at least 44 px; reduced motion respected.
+- Excellent at 390 px and at desktop width; light and dark; keyboard and screen-reader usable; touch targets of at least 44 px; reduced motion respected.
 - A distinct visual identity: calm, warm and trustworthy. Not a generic SaaS template.
 - Status never relies on colour alone.
 
 ## Done when
-1. The full path works on a phone: try an example → see the reason → save → mark as sent → see it in Applications and Today.
+1. The full path works on a computer and on a phone: try an example → see the reason → save → mark as sent → see it in Applications and Today.
 2. It was checked in a browser at both widths, with no console errors.
 3. Three people tried it, at least one outside IT, and what confused them is written down.
 

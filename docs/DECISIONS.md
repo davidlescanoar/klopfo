@@ -25,7 +25,7 @@ Kafka, Elasticsearch, GraphQL and Kubernetes: the scale does not justify them. N
 | Method | Test first for logic; bug fixes start with a failing test | Rules such as "Can I get in?" must be right |
 | Unit tests (web) | Node's built-in test runner on pure functions | Runs TypeScript directly, no extra dependency |
 | Browser tests | Playwright against the production build, at 390 px and desktop | Tests what people use |
-| Accessibility | axe on every screen, in 3 languages, light and dark; touch targets and overflow measured | The audience is not technical, and phones come first |
+| Accessibility | axe on every screen, in 3 languages, light and dark; touch targets and overflow measured | The audience is not technical, and uses computers and phones |
 | CI | GitHub Actions: lint, types, unit, build, browser tests | Same checks for every change |
 | Format | Prettier, 120 columns | No discussion about style; small diffs |
 | Git hooks | Plain shell in `.githooks`, no extra dependency | Fast checks before each commit; rejects commits attributed to an AI assistant |

@@ -1,6 +1,6 @@
 # Klopfo: instructions for Claude
 
-Mobile-first job search copilot for international professionals in Germany.
+Job search copilot for international professionals in Germany, on the computer and on the phone.
 It is meant to be David's own tool, a portfolio project, and a product with many users that can charge later.
 
 ## Start of every session
@@ -38,7 +38,7 @@ Always loaded:
 - Write any German text for David with a Spanish translation. German UI copy lives in the translation files.
 - Keep the scope closed: new ideas go to `private/IDEAS.md`, not into the current stage.
 - Add a technology only when a feature needs it and David can defend it in an interview.
-- Mobile first: check every screen at 390 px wide before calling it done, then at desktop width.
+- Computer and phone matter equally: neither is a reduced version of the other, and both need excellent UI and UX. Check every screen at 390 px and at desktop width before calling it done.
 - Run and look at the result. Report what was tested and what was not.
 - Make slow commands finish sooner: split them into independent parts and run those at the same time. Check scripts should take about a minute. Never skip a check, overload the computer or make results less reliable to save time.
 - Commit or push only when David asks. See "Commits".
