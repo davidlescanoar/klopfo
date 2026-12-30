@@ -1679,6 +1679,7 @@ textarea[aria-invalid="true"] {
     grid-row: 1 / -1;
     width: 100%;
     max-width: 1180px;
+    margin-inline: auto;
     padding: 40px 44px 64px;
   }
 
@@ -1867,12 +1868,23 @@ textarea[aria-invalid="true"] {
     bottom: 24px;
   }
   .boot {
-    padding: 92px 44px 0 276px;
+    padding: 92px 44px 0 max(276px, calc(50vw - 430px));
   }
   .boot .card {
     max-width: 520px;
   }
 }
+/* Small laptops: the evidence gets the width it needs to stay readable. */
+@media (min-width: 960px) and (max-width: 1199px) {
+  .result .two {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .inline {
+    padding-left: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

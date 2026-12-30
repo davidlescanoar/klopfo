@@ -99,9 +99,10 @@ The door swings in 700 ms. Sheets slide up in 240 ms, messages fade in 160 ms. W
 A message with Undo stays 8 seconds; without Undo, 3 seconds.
 
 ## Layout
-- **Phone (first, 390 px):** content, then a fixed bottom bar. On a result, Discard and Save sit above the bar. Details open in a bottom sheet.
+- **Phone (390 px):** content, then a fixed bottom bar. On a result, Discard and Save sit above the bar. Details open in a bottom sheet.
 - **Computer (from 960 px):** sidebar of 232 px and two columns. A requirement opens in place; messages and the report open in a dialog, with the original and its translation side by side.
-- Check 360, 390 and 1280 px, light and dark, in the three languages. German is usually where a layout breaks.
+- **Small laptop (960 to 1199 px):** the answer narrows to 300 px so the sentence and the climb stay readable. **Large monitor:** the content stays at 1180 px, centred.
+- Check 360, 390, 1024, 1280 and 1920 px, light and dark, in the three languages. German is usually where a layout breaks.
 
 ## Components
 | Component | Notes |

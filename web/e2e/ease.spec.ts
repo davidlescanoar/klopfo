@@ -46,3 +46,34 @@ test("the door settles on the answer", async ({ page }) => {
   await page.goto("/check?job=auenblick");
   await expect(page.locator(".answer .door")).toHaveAttribute("data-open", "0");
 });
+
+test.describe("on any computer screen", () => {
+  test.skip(({ isMobile }) => isMobile, "computer layout only");
+
+  test("a small laptop keeps the evidence readable", async ({ page }) => {
+    for (const width of [960, 1024, 1180]) {
+      await page.setViewportSize({ width, height: 768 });
+      await page.goto("/check?job=auenblick");
+      const label = page.locator(".inline .climb text").first();
+      await expect(label).toBeVisible();
+      const size = await label.evaluate((el) => el.getBoundingClientRect().height);
+      expect(size, `climb label at ${width} px`).toBeGreaterThanOrEqual(13);
+      const column = await page.locator(".inline mark").first().locator("..").boundingBox();
+      expect(column!.width, `sentence column at ${width} px`).toBeGreaterThanOrEqual(260);
+    }
+  });
+
+  test("a large monitor centres the content", async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    for (const path of ["/", "/check", "/applications"]) {
+      await page.goto(path);
+      await expect(page.locator("h1")).toBeVisible();
+      const [left, right] = await page.locator("main").evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const sidebar = document.querySelector("nav")!.getBoundingClientRect().right;
+        return [box.left - sidebar, document.documentElement.clientWidth - box.right];
+      });
+      expect(Math.abs(left - right), path).toBeLessThanOrEqual(2);
+    }
+  });
+});
