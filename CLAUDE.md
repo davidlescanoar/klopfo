@@ -1,6 +1,6 @@
-# Job Search OS: instructions for Claude
+# Klopfo: instructions for Claude
 
-Mobile-first job search copilot for international professionals in Germany. "Job Search OS" is a working title.
+Mobile-first job search copilot for international professionals in Germany.
 It is meant to be David's own tool, a portfolio project, and a product with many users that can charge later.
 
 ## Start of every session
@@ -49,7 +49,7 @@ Always loaded:
 
 ## Commits
 - **Never commit under Claude's name.** No Claude author, co-author, "Generated with" line or any other attribution, in commits or pull requests.
-- **Always commit as David Lescano**, with the identity in this repository's git configuration.
+- **Always commit as David Lescano**, with the name and e-mail already in his git settings. Do not change them or suggest another address.
 - Before every commit: review the change for quality and simplicity, remove what is not needed, and pass every check. New behaviour comes with its tests.
 - Small commits with one purpose, in the imperative, explaining why when it is not obvious.
 - This is a professional app, built in public. Recruiters, engineers and companies will read the code, the history and the README: write each of them for that reader.

@@ -1,6 +1,6 @@
-# Design brief: Job Search OS
+# Design brief: Klopfo
 
-"Job Search OS" is a working title. All people, companies and postings below are invented.
+All people, companies and postings below are invented.
 
 ## Your task
 Design the interface of this web app, phone first. A working prototype already exists, so the content and behaviour below are settled. The visual design is open.

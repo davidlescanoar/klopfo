@@ -6,7 +6,7 @@ import { translate, type MessageKey, type Params } from "@/i18n";
 import type { EventKind, Lang, PersonaId, Posting, Profile, Status } from "./types";
 import * as w from "./world";
 
-const KEY = "jso-demo-v2";
+const KEY = "klopfo-demo-v2";
 const WEEK = 7 * 86_400_000;
 
 // Module-level store: the data lives in this browser only.

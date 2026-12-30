@@ -1,6 +1,6 @@
 # Web app
 
-Clickable prototype of Job Search OS: Next.js and TypeScript, invented data, no backend. Everything stays in the browser.
+Clickable prototype of Klopfo: Next.js and TypeScript, invented data, no backend. Everything stays in the browser.
 
 ```sh
 pnpm install

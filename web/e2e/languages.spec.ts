@@ -38,3 +38,12 @@ test("a message starts in the language of the posting and can be changed", async
   await dialog.getByLabel("Idioma del mensaje").selectOption("es");
   await expect(dialog.locator(".letter.soft")).toHaveCount(0);
 });
+
+test("the app is called Klopfo in every language", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle("Klopfo (demo)");
+  for (const lang of ["en", "de", "es"]) {
+    await page.getByRole("combobox").first().selectOption(lang);
+    await expect(page.locator(".brand")).toHaveText("Klopfo");
+  }
+});

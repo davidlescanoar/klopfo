@@ -206,7 +206,7 @@ test("swiping right marks an application as sent", async ({ page, isMobile }) =>
 });
 
 test("damaged saved data does not break the app", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("jso-demo-v2", '{"lang":"es","worlds":{}}'));
+  await page.addInitScript(() => localStorage.setItem("klopfo-demo-v2", '{"lang":"es","worlds":{}}'));
   await page.goto("/applications");
   await expect(page.getByRole("heading", { name: "Postulaciones" })).toBeVisible();
 });

@@ -5,7 +5,7 @@ import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Job Search OS (demo)",
+  title: "Klopfo (demo)",
   description: "Demo with invented data: see which jobs in Germany you can really get.",
   robots: { index: false },
 };

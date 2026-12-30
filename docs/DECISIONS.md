@@ -4,6 +4,7 @@
 |---|---|---|
 | Backend | Python, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, pytest, ruff | AI ecosystem, typed contracts, OpenAPI generated automatically |
 | Shape | Modular monolith: memory, jobs, applications, documents, analytics, email, billing | Simple for one developer, with clear boundaries |
+| Repository | One, with a folder per part: `web/` now, `api/` in stage 1 | One change can update the API and the screen together; each part is still deployed on its own |
 | Web | Next.js + TypeScript, installable (PWA), client generated from OpenAPI | Works from a link, with end-to-end types |
 | Database | PostgreSQL with Row-Level Security; pgvector when long-text search needs it | Isolation is expensive to add later |
 | Exact data | Dates, degrees and deadlines in tables; semantic search only for long text | Exact questions need exact answers |
@@ -25,6 +26,8 @@ Kafka, Elasticsearch, GraphQL and Kubernetes: the scale does not justify them. N
 | Browser tests | Playwright against the production build, at 390 px and desktop | Tests what people use |
 | Accessibility | axe on every screen, in 3 languages, light and dark; touch targets and overflow measured | The audience is not technical, and phones come first |
 | CI | GitHub Actions: lint, types, unit, build, browser tests | Same checks for every change |
+| Format | Prettier, 120 columns | No discussion about style; small diffs |
+| Git hooks | Plain shell in `.githooks`, no extra dependency | Fast checks before each commit; rejects commits attributed to an AI assistant |
 | Fonts | DM Sans, stored in `web/src/fonts` with its licence | No request to Google; builds do not depend on it |
 
 In `web/`: `pnpm check` (format, lint, types, unit tests), then `pnpm build` and `pnpm e2e`.
