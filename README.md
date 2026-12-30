@@ -49,4 +49,7 @@ Next.js, React and TypeScript, with plain CSS and no component library.
 | [Design guide](docs/DESIGN.md) | The ideas behind the interface |
 | [Web app](web/README.md) | Commands and code structure |
 
+## License
+[AGPL-3.0](LICENSE). You can use, study and change it; if you run a modified version as a service, you must share your changes. The DM Sans font has its own [license](web/src/fonts/dm-sans-OFL.txt).
+
 Built by [David Lescano](https://github.com/davidlescanoar).

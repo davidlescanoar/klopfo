@@ -5,6 +5,7 @@
 | Backend | Python, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, pytest, ruff | AI ecosystem, typed contracts, OpenAPI generated automatically |
 | Shape | Modular monolith: memory, jobs, applications, documents, analytics, email, billing | Simple for one developer, with clear boundaries |
 | Repository | One, with a folder per part: `web/` now, `api/` in stage 1 | One change can update the API and the screen together; each part is still deployed on its own |
+| License | AGPL-3.0 | Open to read, use and improve; a modified version offered as a service must stay open too |
 | Web | Next.js + TypeScript, installable (PWA), client generated from OpenAPI | Works from a link, with end-to-end types |
 | Database | PostgreSQL with Row-Level Security; pgvector when long-text search needs it | Isolation is expensive to add later |
 | Exact data | Dates, degrees and deadlines in tables; semantic search only for long text | Exact questions need exact answers |
