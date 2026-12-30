@@ -13,13 +13,13 @@
 ## Navigation
 Bottom bar on mobile, sidebar on desktop: **Today · Can I get in? · Applications**. It opens on "Can I get in?" for a first visit and on "Today" afterwards.
 
-## 1. Today (Hoy)
+## 1. Today
 - One main card with one action, for example "Confirm your interview with Morgenkranich Logistik", with date and button.
 - Below, at most three smaller items: a deadline, a follow-up, a travel reimbursement reminder.
 - Completing an item moves to the next one, with undo.
 - Empty state: "Nothing urgent today", plus one suggestion.
 
-## 2. Can I get in? (¿Puedo entrar?)
+## 2. Can I get in?
 - Input: link or pasted text, plus "Try an example".
 - Short profile on the same screen: German level, English level, degree (yes / no / in progress), work permit.
 - Result: **Yes**, **Maybe** or **Not now**, with a one-sentence reason in plain language.
@@ -28,7 +28,7 @@ Bottom bar on mobile, sidebar on desktop: **Today · Can I get in? · Applicatio
 - Changing the profile updates the result immediately.
 - Actions: save, discard. Note: "This is an estimate, not your chance of being hired."
 
-## 3. Applications (Postulaciones)
+## 3. Applications
 - List grouped by what is needed: "Your turn", "Waiting", "Closed".
 - Swipe or use buttons to change the status; undo always available. Every gesture has a visible alternative.
 - Detail: timeline, CV sent, proof stored, next step.

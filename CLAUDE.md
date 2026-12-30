@@ -34,6 +34,7 @@ Always loaded:
 
 ## How to work
 - Reply in the language of David's message (Rioplatense Spanish or English). Code, comments and tracked docs are in English.
+- **Everything we commit, publish or write on GitHub is in English**: code, comments, tests, file and branch names, commits, issues, pull requests, docs. The only exception is the app's own German and Spanish content (translations and invented postings) and the tests that check it.
 - Write any German text for David with a Spanish translation. German UI copy lives in the translation files.
 - Keep the scope closed: new ideas go to `private/IDEAS.md`, not into the current stage.
 - Add a technology only when a feature needs it and David can defend it in an interview.
