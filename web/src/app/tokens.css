@@ -1,0 +1,154 @@
+/* Design tokens. The rules for using them are in docs/DESIGN.md.
+   Text needs 4.5:1 against its background; borders and focus rings need 3:1. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+2013-2014, U+2018-201E, U+2026, U+20AC, U+2212;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin-ext.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02BA, U+1E00-1E9F;
+}
+
+:root {
+  color-scheme: light dark;
+  --t0: #dcebe0;
+  --t0i: #1f4d38; /* company marks; tint 2 is also "your turn" */
+  --t1: #dbe7f3;
+  --t1i: #22456a;
+  --t2: #fbe1d5;
+  --t2i: #7a3418;
+  --t3: #e7e1f2;
+  --t3i: #4a3a72;
+  --t4: #f3e7c9;
+  --t4i: #5f4710;
+  --bg: #f7f5f1; /* page */
+  --card: #ffffff; /* cards, sheets, fields */
+  --dock: #ffffff; /* bottom bar and sidebar */
+  --ink: #23211e; /* main text */
+  --ink2: #4a453e; /* secondary text */
+  --soft: #69645c; /* labels and dates */
+  --line: #ebe6dd; /* dividers only, never a control border */
+  --edge: #8d877c; /* field and radio borders (3:1) */
+  --main: #17544f; /* the one main action */
+  --main-hover: #0f423e;
+  --on: #ffffff; /* text on main */
+  --focus: #c2551f; /* keyboard focus ring */
+  --ok: #25704c; /* you meet it */
+  --no: #ad4524; /* missing, errors */
+  --un: #825600; /* unclear */
+  --chip: #f1ede6; /* icon circles and waiting/closed tags */
+  --chipi: #4d473e;
+  --quiet: #f1ede6; /* other buttons and notes */
+  --quiet-hover: #e7e1d7;
+  --rnd: #ffffff; /* round buttons */
+  --mk: #ffe382; /* highlighter: only a real sentence from the posting */
+  --mki: #241d08;
+  --h1: #c4e0c9; /* climb: top of the hill */
+  --h2: #f1f8f1; /* climb: sky */
+  --ln: #1f7a55; /* climb: path; timeline dots */
+  --you: #ff8463; /* the person */
+  --toast: #23211e; /* undo message */
+  --toasti: #ffffff;
+  --close: #6b645a; /* swipe left */
+  --close-ink: #ffffff;
+  --shadow: 0 0 0 1px rgb(60 45 20 / 0.045), 0 1px 2px rgb(60 45 20 / 0.04), 0 10px 26px -8px rgb(60 45 20 / 0.1);
+  --scrim: rgb(28 24 18 / 0.42);
+  --halo: 0; /* light around the door, dark mode only */
+
+  /* Corners */
+  --r-segment: 14px;
+  --r-button: 16px;
+  --r-card: 22px;
+  --r-sheet: 30px;
+
+  --nav-h: 62px;
+
+  /* Colours used only inside the drawings */
+  --d-f1: #fffdf9;
+  --d-f2: #ece4d8;
+  --d-s1: #d9cdbc;
+  --d-s2: #c9bba7;
+  --d-t1: #faf6ef;
+  --d-t2: #e6dccd;
+  --d-t3: #d3c6b3;
+  --d-bar: #fffaf0;
+  --d-sh: rgba(75, 61, 42, 0.28);
+  --d-x1: #6d7674;
+  --d-x2: #505a58;
+  --d-l1: #4f8f63;
+  --d-l2: #76b184;
+  --d-o0: #e8a386;
+  --d-o1: #e59a78;
+  --d-o2: #b9654a;
+  --d-c1: #ffffff;
+  --d-c2: #f4eee4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --t0: #24392f;
+    --t0i: #b7dcc6;
+    --t1: #223344;
+    --t1i: #b9d2ec;
+    --t2: #4a2b1e;
+    --t2i: #f9c8b1;
+    --t3: #352e4a;
+    --t3i: #d2c6ef;
+    --t4: #403516;
+    --t4i: #ecd593;
+    --bg: #171614;
+    --card: #23211e;
+    --dock: #1d1b19;
+    --ink: #f4f0e9;
+    --ink2: #d6d0c5;
+    --soft: #aba498;
+    --line: #34312c;
+    --edge: #837c70;
+    --main: #93d3c9;
+    --main-hover: #b0e2da;
+    --on: #0c2f2b;
+    --focus: #ffb38a;
+    --ok: #86d3a8;
+    --no: #f5a58b;
+    --un: #f0c66f;
+    --chip: #322f2a;
+    --chipi: #ddd6ca;
+    --quiet: #322f2a;
+    --quiet-hover: #3e3a34;
+    --rnd: #2a2724;
+    --mk: #f3cd5b;
+    --mki: #241d08;
+    --h1: #2f5a42;
+    --h2: #24261f;
+    --ln: #7cc79c;
+    --you: #ff8463;
+    --toast: #f4f0e9;
+    --toasti: #23211e;
+    --shadow: 0 0 0 1px rgb(255 255 255 / 0.05);
+    --scrim: rgb(0 0 0 / 0.6);
+    --halo: 0.16;
+    --d-f1: #6a6257;
+    --d-f2: #4e483f;
+    --d-s1: #39342d;
+    --d-s2: #2e2a24;
+    --d-t1: #6b6358;
+    --d-t2: #4d463d;
+    --d-t3: #3a352e;
+    --d-bar: #7a7164;
+    --d-sh: rgba(0, 0, 0, 0.6);
+    --d-x1: #23262a;
+    --d-x2: #1b1d20;
+    --d-l1: #3c6d4c;
+    --d-l2: #5a9067;
+    --d-o0: #c08163;
+    --d-o1: #b87556;
+    --d-o2: #824530;
+    --d-c1: #4a453d;
+    --d-c2: #39352f;
+  }
+}

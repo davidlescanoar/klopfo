@@ -1,0 +1,11 @@
+#!/bin/sh
+# Commits belong to the person who makes them: no AI author, co-author or "generated with" line.
+people="$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)"
+if printf '%s' "$people" | grep -qiE 'claude|anthropic'; then
+  echo "Commit rejected: the author or committer is an AI assistant." >&2
+  exit 1
+fi
+if grep -v '^#' "$1" | grep -qiE '^(co-authored-by|signed-off-by):.*(claude|anthropic)|generated (with|by).*claude|claude-session'; then
+  echo "Commit rejected: the message attributes the work to an AI assistant." >&2
+  exit 1
+fi

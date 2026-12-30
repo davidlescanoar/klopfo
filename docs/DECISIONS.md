@@ -1,0 +1,36 @@
+# Technical decisions
+
+| Area | Decision | Reason |
+|---|---|---|
+| Backend | Python, FastAPI, SQLAlchemy 2, Alembic, Pydantic v2, pytest, ruff | AI ecosystem, typed contracts, OpenAPI generated automatically |
+| Shape | Modular monolith: memory, jobs, applications, documents, analytics, email, billing | Simple for one developer, with clear boundaries |
+| Web | Next.js + TypeScript, installable (PWA), client generated from OpenAPI | Works from a link, with end-to-end types |
+| Database | PostgreSQL with Row-Level Security; pgvector when long-text search needs it | Isolation is expensive to add later |
+| Exact data | Dates, degrees and deadlines in tables; semantic search only for long text | Exact questions need exact answers |
+| Cloud | AWS Frankfurt with Terraform, from stage 2 | EU region, reproducible |
+| Queue | SQS and workers, from stage 3 | Not needed before slow tasks exist |
+| LLM | Provider interface, validated structured output, versioned prompts, cost logged per call | Replace models safely and know the cost per user |
+| E-mail | Forwarding address first, not mailbox access | Less access to private data and no Gmail restricted-scope review |
+| Mobile | PWA first, native later if used | iOS web apps cannot receive shares; Android ones can |
+| MCP | Read-only first, permission per data type, revocable, never sends | Extra channel for advanced users |
+
+## Not using
+Kafka, Elasticsearch, GraphQL and Kubernetes: the scale does not justify them. No LinkedIn scraping.
+
+## Quality
+| Area | Decision | Reason |
+|---|---|---|
+| Method | Test first for logic; bug fixes start with a failing test | Rules such as "Can I get in?" must be right |
+| Unit tests (web) | Node's built-in test runner on pure functions | Runs TypeScript directly, no extra dependency |
+| Browser tests | Playwright against the production build, at 390 px and desktop | Tests what people use |
+| Accessibility | axe on every screen, in 3 languages, light and dark; touch targets and overflow measured | The audience is not technical, and phones come first |
+| CI | GitHub Actions: lint, types, unit, build, browser tests | Same checks for every change |
+| Fonts | DM Sans, stored in `web/src/fonts` with its licence | No request to Google; builds do not depend on it |
+
+In `web/`: `pnpm check` (format, lint, types, unit tests), then `pnpm build` and `pnpm e2e`.
+
+## Security baseline
+- `user_id` on every user table, RLS, and tests that try to read another user's data.
+- Encrypted files; sensitive fields encrypted separately.
+- Postings and e-mails are untrusted data, never instructions for the model.
+- Agent tools are read-only, limited, and get `user_id` from the server.
