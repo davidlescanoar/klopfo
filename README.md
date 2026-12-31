@@ -24,7 +24,7 @@ Job postings in Germany hide what decides an application: the real language leve
 3. Every answer shows its evidence. No match scores.
 
 ## Status
-**Stage 0: a clickable prototype with invented data**, to learn whether people understand it before building the backend. Reading real postings, accounts and a database come next. See the [roadmap](docs/ROADMAP.md).
+**Stage 0: a clickable prototype with invented data**, to learn whether people understand it before building the backend. Reading real postings comes next, then accounts and the tracker. See the [roadmap](docs/ROADMAP.md).
 
 ## Run it
 Needs Node 26 and pnpm 10.
@@ -51,5 +51,8 @@ Next.js, React and TypeScript, with plain CSS and no component library.
 
 ## License
 [AGPL-3.0](LICENSE). You can use, study and change it; if you run a modified version as a service, you must share your changes. The DM Sans font has its own [license](web/src/fonts/dm-sans-OFL.txt).
+
+## Take part
+Feedback and translation fixes are welcome: see [CONTRIBUTING](CONTRIBUTING.md).
 
 Built by [David Lescano](https://github.com/davidlescanoar).

@@ -7,10 +7,11 @@
 | Repository | One, with a folder per part: `web/` now, `api/` in stage 1 | One change can update the API and the screen together; each part is still deployed on its own |
 | License | AGPL-3.0 | Open to read, use and improve; a modified version offered as a service must stay open too |
 | Web | Next.js + TypeScript, installable (PWA), client generated from OpenAPI | Works from a link, with end-to-end types |
+| Landing page | In the same app, one address per language, written at build time | Search engines and link previews can read it; it shares the design and the rules |
 | Database | PostgreSQL with Row-Level Security; pgvector when long-text search needs it | Isolation is expensive to add later |
 | Exact data | Dates, degrees and deadlines in tables; semantic search only for long text | Exact questions need exact answers |
-| Cloud | AWS Frankfurt with Terraform, from stage 2 | EU region, reproducible |
-| Queue | SQS and workers, from stage 3 | Not needed before slow tasks exist |
+| Cloud | AWS Frankfurt with Terraform, from stage 1 | EU region, reproducible |
+| Queue | SQS and workers, from stage 4 | Not needed before slow tasks exist |
 | LLM | Provider interface, validated structured output, versioned prompts, cost logged per call | Replace models safely and know the cost per user |
 | E-mail | Forwarding address first, not mailbox access | Less access to private data and no Gmail restricted-scope review |
 | Mobile | PWA first, native later if used | iOS web apps cannot receive shares; Android ones can |
