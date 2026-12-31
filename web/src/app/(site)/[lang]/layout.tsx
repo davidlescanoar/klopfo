@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { isLang, LANGS, translate } from "@/i18n";
+import { readImprint } from "@/lib/imprint";
 import "../../globals.css";
 import "./landing.css";
 
@@ -20,10 +21,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL("https://klopfo.com"),
     title,
     description,
-    openGraph: { title, description, url: `/${lang}`, siteName: "Klopfo", locale: lang, type: "website" },
+    openGraph: {
+      title,
+      description,
+      url: `/${lang}`,
+      siteName: "Klopfo",
+      locale: lang,
+      type: "website",
+      images: [{ url: `/share/${lang}.png`, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: "summary_large_image" },
     alternates: { canonical: `/${lang}`, languages: { en: "/en", es: "/es", de: "/de", "x-default": "/" } },
-    // Not public yet. Remove when the site goes live.
-    robots: { index: false },
+    // Without a complete legal notice the site is not public yet.
+    robots: { index: readImprint(process.env) !== null },
   };
 }
 

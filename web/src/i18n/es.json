@@ -258,5 +258,19 @@
   "landing.status.later.text": "Seguir todas tus postulaciones en un solo lugar.",
   "landing.open": "Klopfo se construye en público y su código es abierto.",
   "landing.github": "Seguirlo en GitHub",
-  "landing.by": "Hecho por David Lescano"
+  "landing.by": "Hecho por David Lescano",
+  "legal.imprint": "Aviso legal",
+  "legal.privacy": "Privacidad",
+  "legal.host": "Declaración de privacidad de Netlify",
+  "legal.updated": "Última actualización: {date}",
+  "imprint.law": "Información según el § 5 DDG (ley alemana de servicios digitales)",
+  "imprint.email": "Correo",
+  "imprint.missing": "Faltan la dirección postal y el correo: este sitio todavía no es público.",
+  "contact.title": "Escríbenos",
+  "contact.text": "Leemos todos los mensajes y respondemos por correo.",
+  "contact.email": "Tu correo",
+  "contact.message": "Mensaje",
+  "contact.send": "Enviar mensaje",
+  "contact.sent": "Tu mensaje se envió. La respuesta te llegará por correo.",
+  "contact.failed": "No se pudo enviar el mensaje. Tu texto sigue aquí: prueba otra vez o envía un correo."
 }

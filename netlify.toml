@@ -1,0 +1,9 @@
+# The address and e-mail for the legal notice are set on Netlify as IMPRINT_ADDRESS and IMPRINT_EMAIL, never here.
+[build]
+  base = "web"
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "26"
+  NEXT_TELEMETRY_DISABLED = "1"

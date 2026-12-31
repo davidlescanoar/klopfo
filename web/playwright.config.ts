@@ -19,6 +19,6 @@ export default defineConfig({
     port: PORT,
     reuseExistingServer: false,
     timeout: 180_000,
-    env: { NEXT_DIST_DIR: ".next-e2e" },
+    env: { NEXT_DIST_DIR: ".next-e2e", IMPRINT_ADDRESS: "", IMPRINT_EMAIL: "" },
   },
 });

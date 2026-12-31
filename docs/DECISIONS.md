@@ -8,6 +8,8 @@
 | License | AGPL-3.0 | Open to read, use and improve; a modified version offered as a service must stay open too |
 | Web | Next.js + TypeScript, installable (PWA), client generated from OpenAPI | Works from a link, with end-to-end types |
 | Landing page | In the same app, one address per language, written at build time | Search engines and link previews can read it; it shares the design and the rules |
+| Hosting for the landing page and the demo | Netlify, free plan | It allows commercial use, stops at its limit instead of charging, runs this version of Next.js and includes the contact form. The free plan of Vercel is for non-commercial use only. Checked on 31 December 2026 |
+| Postal address in the legal notice | Set on the host (`IMPRINT_ADDRESS`, `IMPRINT_EMAIL`), never in the repository | The history of a public repository keeps it forever. Without both, the pages say so and stay out of search engines |
 | Database | PostgreSQL with Row-Level Security; pgvector when long-text search needs it | Isolation is expensive to add later |
 | Exact data | Dates, degrees and deadlines in tables; semantic search only for long text | Exact questions need exact answers |
 | Cloud | AWS Frankfurt with Terraform, from stage 1 | EU region, reproducible |

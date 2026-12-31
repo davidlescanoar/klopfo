@@ -91,6 +91,38 @@
 .stages li:first-child {
   border-color: var(--main);
 }
+.site-top .brand {
+  min-height: 44px;
+  text-decoration: none;
+}
+.legal {
+  max-width: 640px;
+}
+.legal h2 {
+  margin-top: 28px;
+}
+.legal p {
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.legal a {
+  color: var(--main);
+}
+.legal address {
+  display: grid;
+  margin-top: 20px;
+  font-style: normal;
+}
+.contact {
+  margin-top: 16px;
+  padding: 20px;
+}
+.contact .field:not(:first-of-type) {
+  margin-top: 16px;
+}
+.contact .btn {
+  margin-top: 18px;
+}
 .open {
   margin-top: 28px;
 }
@@ -99,6 +131,10 @@
   font-weight: 600;
 }
 .site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
   margin-top: 56px;
 }
 

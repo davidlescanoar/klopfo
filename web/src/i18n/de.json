@@ -258,5 +258,19 @@
   "landing.status.later.text": "Alle deine Bewerbungen an einem Ort verfolgen.",
   "landing.open": "Klopfo entsteht öffentlich, und der Code ist offen.",
   "landing.github": "Auf GitHub verfolgen",
-  "landing.by": "Von David Lescano"
+  "landing.by": "Von David Lescano",
+  "legal.imprint": "Impressum",
+  "legal.privacy": "Datenschutz",
+  "legal.host": "Datenschutzerklärung von Netlify",
+  "legal.updated": "Stand: {date}",
+  "imprint.law": "Angaben gemäß § 5 DDG",
+  "imprint.email": "E-Mail",
+  "imprint.missing": "Anschrift und E-Mail-Adresse fehlen: Diese Website ist noch nicht öffentlich.",
+  "contact.title": "Schreib uns",
+  "contact.text": "Wir lesen jede Nachricht und antworten per E-Mail.",
+  "contact.email": "Deine E-Mail-Adresse",
+  "contact.message": "Nachricht",
+  "contact.send": "Nachricht senden",
+  "contact.sent": "Deine Nachricht wurde gesendet. Die Antwort kommt per E-Mail.",
+  "contact.failed": "Die Nachricht konnte nicht gesendet werden. Dein Text ist noch da: Versuch es noch einmal oder schreib eine E-Mail."
 }

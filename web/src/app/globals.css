@@ -40,6 +40,7 @@ legend {
   padding: 0;
 }
 button,
+input,
 select,
 textarea {
   font: inherit;
@@ -245,10 +246,15 @@ main {
   font-weight: 600;
 }
 .footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
   margin-top: 32px;
   padding-inline: 4px;
 }
 .link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   font-size: 0.875rem;
   color: var(--soft);
@@ -570,13 +576,15 @@ mark {
   font-size: 0.9375rem;
 }
 textarea,
+input[type="email"],
 .select select {
   width: 100%;
   border: 1.5px solid var(--edge);
   border-radius: var(--r-button);
   background: var(--card);
 }
-textarea {
+textarea,
+input[type="email"] {
   display: block;
   margin-top: 8px;
   padding: 13px 15px;

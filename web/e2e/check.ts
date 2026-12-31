@@ -16,7 +16,7 @@ export async function check(page: Page, where: string) {
       ),
       small: [
         ...(dialog ?? document).querySelectorAll(
-          "button, select, nav a, .lang a, .btn, .row[href], .seg label, .opt label, .people label",
+          "button, select, nav a, .lang a, .btn, .row[href], .link, .seg label, .opt label, .people label",
         ),
       ]
         .filter((el) => el.checkVisibility() && el.getBoundingClientRect().height < 44)

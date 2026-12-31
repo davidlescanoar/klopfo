@@ -9,12 +9,14 @@ import { Icon } from "./Icon";
 interface Props {
   lang: Lang;
   label: string;
-  /** Without it, each language is a link to its own landing page. */
+  /** Without it, each language is a link to the same page in that language. */
   onPick?: (lang: Lang) => void;
+  /** The page after the language, for example "/privacy". */
+  path?: string;
 }
 
 /** Each language is written in its own words, so people find theirs even when they cannot read the page. */
-export function LanguageMenu({ lang, label, onPick }: Props) {
+export function LanguageMenu({ lang, label, onPick, path = "" }: Props) {
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -69,7 +71,7 @@ export function LanguageMenu({ lang, label, onPick }: Props) {
                     }}
                   />
                 ) : (
-                  <Link {...option} href={`/${l}`} hrefLang={l} onClick={close} />
+                  <Link {...option} href={`/${l}${path}`} hrefLang={l} onClick={close} />
                 )}
               </li>
             );

@@ -7,6 +7,7 @@ import type { MessageKey } from "@/i18n";
 import { StoreProvider, useStore } from "@/lib/store";
 import { Icon, type IconName } from "./Icon";
 import { LanguageMenu } from "./LanguageMenu";
+import { LegalLinks } from "./LegalLinks";
 import { Logo } from "./Logo";
 import { Toast } from "./Toast";
 
@@ -48,6 +49,7 @@ function Shell({ children }: { children: ReactNode }) {
           <button className="link" onClick={reset}>
             {t("app.reset")}
           </button>
+          <LegalLinks lang={lang} />
         </footer>
       </main>
       <Toast />

@@ -258,5 +258,19 @@
   "landing.status.later.text": "Keep track of your applications in one place.",
   "landing.open": "Klopfo is built in public, and its code is open.",
   "landing.github": "Follow it on GitHub",
-  "landing.by": "Made by David Lescano"
+  "landing.by": "Made by David Lescano",
+  "legal.imprint": "Legal notice",
+  "legal.privacy": "Privacy",
+  "legal.host": "Netlify's privacy statement",
+  "legal.updated": "Last updated: {date}",
+  "imprint.law": "Information according to § 5 DDG (German Digital Services Act)",
+  "imprint.email": "E-mail",
+  "imprint.missing": "The postal address and the e-mail are missing: this site is not public yet.",
+  "contact.title": "Write to us",
+  "contact.text": "We read every message and answer by e-mail.",
+  "contact.email": "Your e-mail",
+  "contact.message": "Message",
+  "contact.send": "Send message",
+  "contact.sent": "Your message was sent. The answer will come by e-mail.",
+  "contact.failed": "The message could not be sent. Your text is still here: try again, or send an e-mail."
 }
