@@ -3,33 +3,7 @@
 import { PERSONAS } from "@/data/personas";
 import { useStore } from "@/lib/store";
 import { LEVELS, type Degree, type Level, type Permit, type PersonaId } from "@/lib/types";
-
-interface ChoiceProps<T extends string> {
-  legend: string;
-  name: string;
-  value: T;
-  options: [T, string][];
-  onChange: (value: T) => void;
-  /** Sentences go in a list; short answers go side by side. */
-  list?: boolean;
-}
-
-function Choice<T extends string>({ legend, name, value, options, onChange, list }: ChoiceProps<T>) {
-  return (
-    <fieldset className="choice">
-      <legend>{legend}</legend>
-      <div className={list ? "opt" : "seg"}>
-        {options.map(([option, label]) => (
-          <label key={option}>
-            <input type="radio" name={name} checked={value === option} onChange={() => onChange(option)} />
-            {list && <span className="dot" />}
-            {label}
-          </label>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
+import { Choice } from "./Choice";
 
 /** Any change updates the result at once: there is nothing to submit. */
 export function ProfileForm() {

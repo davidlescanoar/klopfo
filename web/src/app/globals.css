@@ -141,23 +141,55 @@ main:focus {
 }
 .lang {
   position: relative;
+  z-index: 10;
   flex: none;
 }
-.lang select {
-  appearance: none;
+.lang button,
+.lang a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-height: 44px;
-  padding: 0 34px 0 16px;
-  border: 0;
-  border-radius: 99px;
-  background: var(--rnd);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 0.05),
-    0 2px 8px rgb(0 0 0 / 0.06);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
+  padding-inline: 12px;
+  border-radius: var(--r-segment);
+  font-size: 0.9375rem;
+  text-decoration: none;
 }
-.lang .icon,
+.lang > button {
+  margin-right: -8px;
+  color: var(--ink2);
+}
+.lang > button[aria-expanded="true"],
+.lang :is(button, a):hover {
+  background: var(--quiet);
+}
+.lang > button .icon:last-child {
+  width: 18px;
+  height: 18px;
+  margin-left: -2px;
+}
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: -8px;
+  width: 200px;
+  padding: 6px;
+  border-radius: var(--r-card);
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 32px rgb(0 0 0 / 0.14);
+  animation: fade 160ms;
+}
+.lang-menu :is(button, a) {
+  width: 100%;
+  justify-content: space-between;
+  border-radius: 16px;
+}
+.lang-menu [aria-current] {
+  font-weight: 600;
+  color: var(--main);
+}
 .select .icon {
   position: absolute;
   right: 9px;
@@ -237,6 +269,13 @@ main {
   .shell:has(.back) .brand {
     display: none;
   }
+  .shell:has(.back) .lang > button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
   .shell:has(.back) .wordmark {
     flex: 1;
     padding-left: 56px;
@@ -252,7 +291,7 @@ main {
   padding-inline: 4px;
 }
 .lead {
-  margin-top: 6px;
+  margin-top: 10px;
   font-size: 1.0625rem;
   line-height: 1.4;
   color: var(--ink2);
@@ -1639,13 +1678,24 @@ textarea[aria-invalid="true"] {
   .brand {
     font-size: 1.25rem;
   }
-  .lang {
+  .topbar .lang {
     grid-column: 1;
     grid-row: 3;
     position: sticky;
     bottom: 22px;
-    justify-self: start;
-    margin: 0 0 22px 16px;
+    margin: 0 16px 22px;
+  }
+  .topbar .lang > button {
+    width: 100%;
+    gap: 12px;
+    margin: 0;
+  }
+  .topbar .lang > button .icon:last-child {
+    margin-left: auto;
+  }
+  .topbar .lang-menu {
+    inset: auto 0 calc(100% + 6px);
+    width: auto;
   }
   .nav {
     position: sticky;

@@ -9,6 +9,8 @@ export type Params = Record<string, string | number>;
 // Typing each file against the English keys makes a missing translation a build error.
 const MESSAGES: Record<Lang, Record<MessageKey, string>> = { es, en, de };
 export const LANG_NAMES: Record<Lang, string> = { es: "Español", en: "English", de: "Deutsch" };
+export const LANGS = Object.keys(LANG_NAMES) as Lang[];
+export const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
 export const LOCALES: Record<Lang, string> = { es: "es-ES", en: "en-GB", de: "de-DE" };
 
 export function translate(lang: Lang, key: MessageKey, params: Params = {}): string {

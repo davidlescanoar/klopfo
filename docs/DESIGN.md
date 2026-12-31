@@ -22,7 +22,7 @@ The HTML files open in any browser and need no server. When the app and the pict
 Calm, warm, trustworthy. A near-white warm page, white cards with soft shadows, one typeface, and one small lit object.
 Three signs carry the meaning, and each has one job:
 
-1. **The door is the answer.** Open = yes, ajar = maybe, closed with the light on = not now, dark with a warning sign = do not apply. It swings to the answer when a result opens or the profile changes. Small doors next to each example give the same answer in the list. It appears nowhere else, except on the start page, where the question is still open.
+1. **The door is the answer.** Open = yes, ajar = maybe, closed with the light on = not now, dark with a warning sign = do not apply. It swings to the answer when a result opens or the profile changes. Small doors next to each example give the same answer in the list. It appears nowhere else, except on the start page, where the question is still open. The landing page shows it with real answers from the demo.
 2. **The highlighter is the evidence.** Yellow only ever marks a real sentence from the posting.
 3. **The climb is the distance.** Only for language levels, and only when the person has a level. If the posting names no level, the pin is dashed, shows "?" and says "Often".
 
@@ -102,6 +102,7 @@ A message with Undo stays 8 seconds; without Undo, 3 seconds.
 - **Phone (390 px):** content, then a fixed bottom bar. On a result, Discard and Save sit above the bar. Details open in a bottom sheet.
 - **Computer (from 960 px):** sidebar of 232 px and two columns. A requirement opens in place; messages and the report open in a dialog, with the original and its translation side by side.
 - **Small laptop (960 to 1199 px):** the answer narrows to 300 px so the sentence and the climb stay readable. **Large monitor:** the content stays at 1180 px, centred.
+- **Landing page:** no sidebar, 1120 px at most. The product is the picture: a real answer with its sentence, not an illustration or a slogan. It says what works today and what does not. The German level can be changed right there: the door and the answer follow. It ends with a second way into the demo.
 - Check 360, 390, 1024, 1280 and 1920 px, light and dark, in the three languages. German is usually where a layout breaks.
 
 ## Components
@@ -110,6 +111,7 @@ A message with Undo stays 8 seconds; without Undo, 3 seconds.
 | Buttons `.btn` | `.pri` main, `.qt` quiet, `.txt` plain text. States: hover, pressed, focus, disabled |
 | Round button `.rnd` | Back and close only; needs an accessible name |
 | Fields `textarea`, `select` | `--edge` border; a problem adds a thicker red border, an icon and a sentence |
+| `LanguageMenu` | One menu for the landing page and the app: globe, current language, and a card with each language in its own words. In the sidebar it lines up with the navigation and opens upwards |
 | Segments `.seg` | One tap per answer: levels and degree |
 | Radio list `.opt` | When the options are sentences: work permit |
 | Status `.st` | `met`, `unclear`, `missing` for a requirement |

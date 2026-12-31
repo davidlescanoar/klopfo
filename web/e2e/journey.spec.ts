@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { chooseLanguage } from "./check";
 import { expect, test } from "./fixtures";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -19,7 +20,7 @@ async function answer(page: Page, question: string, value: string) {
 const nav = (page: Page, name: string) => page.getByRole("navigation").getByRole("link", { name }).click();
 
 test("first visit: try an example, see why, save, send, and find it again", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/today");
   await expect(page).toHaveURL(/\/check$/);
 
   await button(page, "Try an example").click();
@@ -221,7 +222,7 @@ test("the report is in German for the office, with its words explained in the in
   await expect(page.locator(".glossary")).toContainText("Invited to an interview");
 
   await page.keyboard.press("Escape");
-  await page.locator("header select, .lang select").first().selectOption("de");
+  await chooseLanguage(page, "de");
   await button(page, "Nachweis ansehen").click();
   await expect(page.locator(".glossary")).toHaveCount(0);
 });

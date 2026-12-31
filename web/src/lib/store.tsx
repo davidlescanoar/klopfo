@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PERSONAS } from "@/data/personas";
-import { translate, type MessageKey, type Params } from "@/i18n";
+import { isLang, translate, type MessageKey, type Params } from "@/i18n";
 import type { EventKind, Lang, PersonaId, Posting, Profile, Status } from "./types";
 import * as w from "./world";
 
@@ -13,9 +13,11 @@ const WEEK = 7 * 86_400_000;
 let state: w.State | null = null;
 const listeners = new Set<() => void>();
 
-function browserLang(): Lang {
-  const code = navigator.language.slice(0, 2);
-  return code === "es" || code === "de" ? code : "en";
+/** On a first visit: the language chosen on the landing page, or else the browser's. */
+function firstLang(): Lang {
+  const chosen = new URLSearchParams(location.search).get("lang");
+  const browser = navigator.language.slice(0, 2);
+  return isLang(chosen) ? chosen : isLang(browser) ? browser : "en";
 }
 function load(): string | null {
   try {
@@ -25,7 +27,7 @@ function load(): string | null {
   }
 }
 function read(): w.State {
-  state ??= w.parseState(load()) ?? w.newState(browserLang(), Date.now());
+  state ??= w.parseState(load()) ?? w.newState(firstLang(), Date.now());
   return state;
 }
 function write(next: w.State) {

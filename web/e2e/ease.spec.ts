@@ -1,4 +1,5 @@
 import type { Page } from "@playwright/test";
+import { chooseLanguage } from "./check";
 import { expect, test } from "./fixtures";
 
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -65,9 +66,9 @@ test.describe("on any computer screen", () => {
 
   test("a large monitor centres the content", async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 1080 });
-    for (const path of ["/", "/check", "/applications"]) {
+    for (const path of ["/today", "/check", "/applications"]) {
       await page.goto(path);
-      await expect(page.locator("h1")).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       const [left, right] = await page.locator("main").evaluate((el) => {
         const box = el.getBoundingClientRect();
         const sidebar = document.querySelector("nav")!.getBoundingClientRect().right;
@@ -76,4 +77,20 @@ test.describe("on any computer screen", () => {
       expect(Math.abs(left - right), path).toBeLessThanOrEqual(2);
     }
   });
+});
+
+test("the demo label stays on one line next to the way back", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "On a computer it sits in the sidebar");
+  for (const [lang, width] of [
+    ["es", 390],
+    ["de", 360],
+  ] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/check");
+    await chooseLanguage(page, lang);
+    await page.goto("/check?job=auenblick");
+    const height = await page.locator(".demo").evaluate((el) => el.getBoundingClientRect().height);
+    expect(height, lang).toBeLessThan(20);
+    await expect(page.locator(".lang > button")).toHaveAccessibleName(/Español|Deutsch/);
+  }
 });

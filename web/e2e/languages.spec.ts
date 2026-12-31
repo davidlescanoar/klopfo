@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import { chooseLanguage } from "./check";
 import { expect, test } from "./fixtures";
 
 for (const [locale, lang] of [
@@ -12,7 +13,8 @@ for (const [locale, lang] of [
     test(`opens in ${lang}`, async ({ page }) => {
       await page.goto("/check");
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
-      await expect(page.locator("header select")).toHaveValue(lang);
+      await page.locator(".lang > button").click();
+      await expect(page.locator(".lang-menu [aria-current]")).toHaveAttribute("lang", lang);
     });
   });
 }
@@ -36,10 +38,35 @@ test("a message starts in the language of the posting and can be changed", async
 });
 
 test("the app is called Klopfo in every language", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/today");
   await expect(page).toHaveTitle("Klopfo (demo)");
   for (const lang of ["en", "de", "es"]) {
-    await page.getByRole("combobox").first().selectOption(lang);
+    await chooseLanguage(page, lang);
     await expect(page.locator(".brand")).toHaveText("Klopfo");
   }
 });
+
+for (const path of ["/en", "/check"]) {
+  test(`the language menu on ${path} works with the keyboard and closes by itself`, async ({ page }) => {
+    await page.goto(path);
+    const trigger = page.getByRole("button", { name: "Language" });
+    const menu = page.locator(".lang-menu");
+    await expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+    await trigger.press("Enter");
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Tab");
+    await expect(menu.locator(":focus")).toHaveCount(1);
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+    await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await page.getByRole("heading", { level: 1 }).click({ position: { x: 5, y: 5 } }); // the menu covers its centre on a phone
+    await expect(menu).toHaveCount(0);
+
+    await trigger.press("Enter");
+    for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
+    await expect(menu).toHaveCount(0);
+  });
+}

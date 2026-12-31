@@ -4,7 +4,9 @@ const DURATION = 700;
 
 /** Moves a number to its target, like a door on its hinges. It jumps there when motion is off or reduced. */
 export function useSwing(target: number, moves: boolean): number {
-  const [still] = useState(() => !moves || matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still] = useState(
+    () => !moves || (typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches),
+  );
   const [value, setValue] = useState(0);
   const current = useRef(0);
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useId } from "react";
 import type { Answer } from "@/lib/evaluate";
 import { PlantShape, potGradient, shadowGradient } from "./Plant";

@@ -11,7 +11,8 @@
 - Mark it visibly as a demo. "Can I get in?" returns prepared examples; pasting other text must say that the demo cannot analyse it.
 
 ## Navigation
-Bottom bar on mobile, sidebar on desktop: **Today · Can I get in? · Applications**. It opens on "Can I get in?" for a first visit and on "Today" afterwards.
+Bottom bar on mobile, sidebar on desktop: **Today · Can I get in? · Applications**. "Today" sends a first visit to "Can I get in?".
+The landing page is at `/en`, `/es` and `/de`; `/` picks the browser's language. It uses the same rules and invented postings as the demo.
 
 ## 1. Today
 - One main card with one action, for example "Confirm your interview with Morgenkranich Logistik", with date and button.

@@ -1,6 +1,6 @@
 import { useId } from "react";
-import { useStore } from "@/lib/store";
-import type { Level } from "@/lib/types";
+import { translate, type MessageKey, type Params } from "@/i18n";
+import type { Lang, Level } from "@/lib/types";
 
 const LEVELS: Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const POINTS = [
@@ -13,9 +13,17 @@ const POINTS = [
 ];
 const PATH = "M0 133C10 132 60 123 88 115S126 104 146 97 184 82 204 73 242 57 262 48 300 34 320 28 344 21 350 20";
 
+interface Props {
+  lang: Lang;
+  have: Level;
+  need: Level;
+  vague?: boolean;
+  initial: string;
+}
+
 /** The distance between the person's level and the posting's. `vague`: the posting names no level. */
-export function Climb({ have, need, vague, initial }: { have: Level; need: Level; vague?: boolean; initial: string }) {
-  const { t } = useStore();
+export function Climb({ lang, have, need, vague, initial }: Props) {
+  const t = (key: MessageKey, params?: Params) => translate(lang, key, params);
   const id = useId();
   const you = LEVELS.indexOf(have);
   const job = LEVELS.indexOf(need);

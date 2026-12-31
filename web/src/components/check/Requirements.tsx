@@ -14,7 +14,7 @@ import { Quote } from "./Quote";
 
 /** How far the person's level is from the one asked for. Only for a single language. */
 export function LanguageClimb({ item: { requirement: r, status } }: { item: Checked }) {
-  const { world, persona } = useStore();
+  const { lang, world, persona } = useStore();
   if (r.kind !== "language" || r.either) return null;
   const which = r.german ? "german" : "english";
   const have = world.profile[which];
@@ -22,7 +22,7 @@ export function LanguageClimb({ item: { requirement: r, status } }: { item: Chec
   if (have === "none" || (r.vague && status === "met")) return null;
   return (
     <div className={`path-of ${persona}`}>
-      <Climb have={have} need={r[which]!} vague={r.vague} initial={PERSONAS[persona].first[0]} />
+      <Climb lang={lang} have={have} need={r[which]!} vague={r.vague} initial={PERSONAS[persona].first[0]} />
     </div>
   );
 }
