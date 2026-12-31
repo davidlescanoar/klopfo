@@ -7,6 +7,7 @@ import type { MessageKey } from "@/i18n";
 import { StoreProvider, useStore } from "@/lib/store";
 import { Icon, type IconName } from "./Icon";
 import { LanguageMenu } from "./LanguageMenu";
+import { Logo } from "./Logo";
 import { Toast } from "./Toast";
 
 const NAV: { href: string; key: MessageKey; icon: IconName }[] = [
@@ -25,7 +26,10 @@ function Shell({ children }: { children: ReactNode }) {
       </a>
       <header className="topbar">
         <p className="wordmark">
-          <span className="brand">{t("app.name")}</span>
+          <span className="brand">
+            <Logo />
+            {t("app.name")}
+          </span>
           <span className="demo">{t("app.demo")}</span>
         </p>
         <LanguageMenu lang={lang} label={t("app.language")} onPick={setLang} />

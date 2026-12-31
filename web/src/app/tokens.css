@@ -38,6 +38,7 @@
   --main: #17544f; /* the one main action */
   --main-hover: #0f423e;
   --on: #ffffff; /* text on main */
+  --lamp: #f2b13c; /* the light in the logo */
   --focus: #c2551f; /* keyboard focus ring */
   --ok: #25704c; /* you meet it */
   --no: #ad4524; /* missing, errors */
@@ -112,6 +113,7 @@
     --main: #93d3c9;
     --main-hover: #b0e2da;
     --on: #0c2f2b;
+    --lamp: #ffd27e;
     --focus: #ffb38a;
     --ok: #86d3a8;
     --no: #f5a58b;

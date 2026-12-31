@@ -6,6 +6,7 @@ import { answerTo, evaluate } from "@/lib/evaluate";
 import type { Lang } from "@/lib/types";
 import { Icon } from "../Icon";
 import { LanguageMenu } from "../LanguageMenu";
+import { Logo } from "../Logo";
 import { Door } from "../drawings/Door";
 import { Sample } from "./Sample";
 
@@ -30,7 +31,10 @@ export function Landing({ lang }: { lang: Lang }) {
   return (
     <div className="site">
       <header className="site-top">
-        <p className="brand">{t("app.name")}</p>
+        <p className="brand">
+          <Logo />
+          {t("app.name")}
+        </p>
         <LanguageMenu lang={lang} label={t("app.language")} />
       </header>
       <main>

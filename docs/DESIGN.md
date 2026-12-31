@@ -111,6 +111,7 @@ A message with Undo stays 8 seconds; without Undo, 3 seconds.
 | Buttons `.btn` | `.pri` main, `.qt` quiet, `.txt` plain text. States: hover, pressed, focus, disabled |
 | Round button `.rnd` | Back and close only; needs an accessible name |
 | Fields `textarea`, `select` | `--edge` border; a problem adds a thicker red border, an icon and a sentence |
+| `Logo` | The K is a door: the stem is the door, the leg is the light. Petrol and `--lamp`; it also works in one colour. Not an answer: never use it in place of `Door`. The browser tab uses `web/src/app/icon.svg` |
 | `LanguageMenu` | One menu for the landing page and the app: globe, current language, and a card with each language in its own words. In the sidebar it lines up with the navigation and opens upwards |
 | Segments `.seg` | One tap per answer: levels and degree |
 | Radio list `.opt` | When the options are sentences: work permit |

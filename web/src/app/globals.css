@@ -127,11 +127,17 @@ main:focus {
   line-height: 1.25;
 }
 .brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   letter-spacing: -0.03em;
   color: var(--main);
+}
+.logo {
+  height: 1.05em;
+  flex: none;
 }
 .demo {
   display: block;
@@ -1676,7 +1682,7 @@ textarea[aria-invalid="true"] {
     padding: 30px 28px 0;
   }
   .brand {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
   .topbar .lang {
     grid-column: 1;
