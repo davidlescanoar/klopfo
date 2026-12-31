@@ -231,6 +231,8 @@
   "apps.deadline": "Frist: {date}",
   "nachweis.short": "Nachweis",
   "check.edit": "Ändern",
+  "others.yes": "Diese passen zu dir",
+  "others.maybe": "Diese könnten passen",
   "landing.title": "Sieh, welche Jobs in Deutschland du wirklich bekommen kannst",
   "landing.lead": "Deutschniveau, Abschluss, Arbeitserlaubnis: Anzeigen sagen selten klar, was Pflicht ist. Klopfo zeigt es dir, mit dem genauen Satz.",
   "landing.cta": "Demo ausprobieren",

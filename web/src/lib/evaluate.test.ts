@@ -4,7 +4,7 @@ import { PERSONAS, seedApplications } from "../data/personas.ts";
 import { POSTINGS } from "../data/postings.ts";
 import en from "../i18n/en.json" with { type: "json" };
 import { translate, type MessageKey } from "../i18n/index.ts";
-import { byUrgency, evaluate, answerTo, otherBlockers } from "./evaluate.ts";
+import { alternatives, byUrgency, evaluate, answerTo, otherBlockers } from "./evaluate.ts";
 import { tasksFor } from "./today.ts";
 import { LEVELS, type Degree, type Permit } from "./types.ts";
 
@@ -159,4 +159,16 @@ test("a scam signal overrides every other answer", () => {
   const scam = POSTINGS.find((p) => p.scam)!;
   assert.equal(answerTo(scam, PERSONAS.lucia.profile), "scam");
   assert.equal(answerTo({ ...scam, scam: undefined }, PERSONAS.lucia.profile), "yes");
+});
+
+test("after a no, it offers postings the person can get into, without repeating a duplicate", () => {
+  const ids = (who: "lucia" | "arjun", current: string, discarded: string[] = []) => {
+    const found = alternatives(POSTINGS, PERSONAS[who].profile, current, discarded);
+    return found && [found.answer, ...found.postings.map((p) => p.id)];
+  };
+  assert.deepEqual(ids("lucia", "auenblick"), ["yes", "kranichfeld", "federwolke"]);
+  assert.deepEqual(ids("lucia", "auenblick", ["kranichfeld"]), ["yes", "federwolke"]);
+  // Nobody is told "you can get in" when the honest answer is "maybe".
+  assert.deepEqual(ids("arjun", "auenblick"), ["maybe", "silberdistel", "federwolke"]);
+  assert.equal(ids("arjun", "auenblick", ["silberdistel", "federwolke"]), null);
 });

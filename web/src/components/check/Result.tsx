@@ -12,6 +12,7 @@ import { type Level, type Posting } from "@/lib/types";
 import { useWide } from "@/lib/useWide";
 import { Icon } from "../Icon";
 import { Door } from "../drawings/Door";
+import { Alternatives } from "./Alternatives";
 import { ProfileSheet } from "./ProfileSheet";
 import { Quote } from "./Quote";
 import { LanguageClimb, Requirements } from "./Requirements";
@@ -32,6 +33,8 @@ export function Result({ posting }: { posting: Posting }) {
   const others = otherBlockers(result);
   // On a computer the first requirement is already open next to the answer, so the sentence is not repeated.
   const proof = posting.scam ?? (wide ? null : result.decisive?.requirement);
+
+  const next = result.verdict === "no" && <Alternatives posting={posting} />;
 
   return (
     <article className="page result">
@@ -58,20 +61,22 @@ export function Result({ posting }: { posting: Posting }) {
           )}
           <section className="answer" aria-live="polite">
             <Door state={answer} swings />
-            <h2 className={title.length > 15 ? "long" : undefined}>{title}</h2>
-            <p className="reason">{reason(result.reason)}</p>
-            {others !== null && (
-              <p className={others ? "rest" : "rest fits"}>
-                {others ? (
-                  t("rest.more", { count: others })
-                ) : (
-                  <>
-                    <Icon name="done" />
-                    {t("rest.fits")}
-                  </>
-                )}
-              </p>
-            )}
+            <div>
+              <h2 className={title.length > 15 ? "long" : undefined}>{title}</h2>
+              <p className="reason">{reason(result.reason)}</p>
+              {others !== null && (
+                <p className={others ? "rest" : "rest fits"}>
+                  {others ? (
+                    t("rest.more", { count: others })
+                  ) : (
+                    <>
+                      <Icon name="done" />
+                      {t("rest.fits")}
+                    </>
+                  )}
+                </p>
+              )}
+            </div>
           </section>
           <button className="for" aria-haspopup="dialog" onClick={() => setProfile(true)}>
             <span className={`avatar ${persona}`} aria-hidden="true">
@@ -116,10 +121,12 @@ export function Result({ posting }: { posting: Posting }) {
               </>
             )}
           </div>
+          {wide && next}
         </div>
         <div>
           <h2 className="section">{t("req.title")}</h2>
           <Requirements posting={posting} items={result.items} />
+          {!wide && next}
         </div>
       </div>
       {profile && <ProfileSheet onClose={() => setProfile(false)} />}

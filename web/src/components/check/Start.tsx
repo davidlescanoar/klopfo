@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { PERSONAS } from "@/data/personas";
@@ -11,6 +10,7 @@ import { useStore } from "@/lib/store";
 import { type Level } from "@/lib/types";
 import { useWide } from "@/lib/useWide";
 import { Icon } from "../Icon";
+import { PostingRow } from "../PostingRow";
 import { ProfileForm } from "../ProfileForm";
 import { Door } from "../drawings/Door";
 import { ProfileSheet } from "./ProfileSheet";
@@ -96,15 +96,7 @@ export function Start() {
             const discarded = !saved && world.discarded.includes(p.id);
             return (
               <li key={p.id}>
-                <Link className={discarded ? "row off" : "row"} href={`/check?job=${p.id}`}>
-                  <Door state={answer} mini />
-                  <span className="text">
-                    <span className="name">{p.titleTr[lang]}</span>
-                    <span className="why">
-                      {p.company}, {p.city}
-                    </span>
-                    <span className={`short ${answer}`}>{t(`answer.${answer}`)}</span>
-                  </span>
+                <PostingRow posting={p} answer={answer} lang={lang} off={discarded}>
                   {saved && (
                     <span className="tagp">
                       <Icon name="done" />
@@ -117,10 +109,7 @@ export function Start() {
                       {t("check.discarded")}
                     </span>
                   )}
-                  <span className="go">
-                    <Icon name="right" />
-                  </span>
-                </Link>
+                </PostingRow>
               </li>
             );
           })}

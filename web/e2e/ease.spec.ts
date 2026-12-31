@@ -94,3 +94,25 @@ test("the demo label stays on one line next to the way back", async ({ page, isM
     await expect(page.locator(".lang > button")).toHaveAccessibleName(/Español|Deutsch/);
   }
 });
+
+test("a 'not now' offers postings that do fit, and a yes does not", async ({ page }) => {
+  await page.goto("/check?job=auenblick");
+  const others = page.getByRole("region", { name: "You can get into these" });
+  await expect(others.getByRole("link")).toHaveCount(2);
+  await others.getByRole("link", { name: /Kranichfeld Software/ }).click();
+  await expect(page.getByRole("heading", { name: "Yes, you can get in" })).toBeVisible();
+  await expect(page.locator(".others:visible")).toHaveCount(0);
+});
+
+test("a small phone shows the answer and its sentence without scrolling", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "On a computer the sentence sits next to the answer");
+  await page.setViewportSize({ width: 375, height: 667 });
+  for (const lang of ["en", "es", "de"]) {
+    await page.goto("/check");
+    await chooseLanguage(page, lang);
+    await page.goto("/check?job=auenblick");
+    const mark = await page.locator(".evidence mark").boundingBox();
+    const dock = await page.locator(".dock").boundingBox();
+    expect(mark!.y + mark!.height, lang).toBeLessThanOrEqual(dock!.y);
+  }
+});

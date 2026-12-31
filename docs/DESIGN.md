@@ -28,6 +28,7 @@ Three signs carry the meaning, and each has one job:
 
 ## Rules
 - **One main action.** One filled button per screen; in a list, one per card. The rest are quiet or plain text. After "Not now", Save and Discard are both quiet: we do not push a job we just advised against.
+- **A no is not the end.** After "Not now" or "Do not apply", up to two postings that do fit follow. If none fits, the "Maybe" ones, and the title says so.
 - **Say whose result it is.** A compact profile button sits right under the answer, before the evidence.
 - **Say how close it is.** When only one point is in the way: "Everything else it requires fits you." Otherwise, how many other points there are.
 - **The main button follows the person.** "Try an example" until something is pasted, then "Check posting".
@@ -99,7 +100,7 @@ The door swings in 700 ms. Sheets slide up in 240 ms, messages fade in 160 ms. W
 A message with Undo stays 8 seconds; without Undo, 3 seconds.
 
 ## Layout
-- **Phone (390 px):** content, then a fixed bottom bar. On a result, Discard and Save sit above the bar. Details open in a bottom sheet.
+- **Phone (390 px):** content, then a fixed bottom bar. On a result, the door sits next to the answer so that the highlighted sentence fits on the first screen, also at 375 × 667, and Discard and Save sit above the bar. Details open in a bottom sheet.
 - **Computer (from 960 px):** sidebar of 232 px and two columns. A requirement opens in place; messages and the report open in a dialog, with the original and its translation side by side.
 - **Small laptop (960 to 1199 px):** the answer narrows to 300 px so the sentence and the climb stay readable. **Large monitor:** the content stays at 1180 px, centred.
 - **Landing page:** no sidebar, 1120 px at most. The product is the picture: a real answer with its sentence, not an illustration or a slogan. It says what works today and what does not. The German level can be changed right there: the door and the answer follow. It ends with a second way into the demo.
@@ -121,6 +122,7 @@ A message with Undo stays 8 seconds; without Undo, 3 seconds.
 | Quote `mark` | Original sentence, then the translation if the interface uses another language |
 | `Sheet` | Native `dialog`: focus, Escape and return of focus come from the browser. Close it before it leaves the page (layout effect), or the focus is lost |
 | `Toast` | Dark on light, light on dark. Also rendered inside an open sheet, which would cover it |
+| `PostingRow` | A posting with its small door and answer: example list and "You can get into these" |
 | `ProfileForm` | On screen on the start page of a computer; in a sheet everywhere else |
 | `Climb` | Its labels move to stay clear of the markers; a browser test checks every level |
 | `useWide` | The one place that knows if details open in place or in a sheet. Same 960 px as `globals.css` |

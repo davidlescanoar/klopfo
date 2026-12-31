@@ -231,6 +231,8 @@
   "apps.deadline": "Deadline: {date}",
   "nachweis.short": "Report",
   "check.edit": "Edit",
+  "others.yes": "You can get into these",
+  "others.maybe": "These may be worth a look",
   "landing.title": "Know which jobs in Germany you can really get",
   "landing.lead": "German level, degree, work permit: postings rarely say clearly what is required. Klopfo shows you, with the exact sentence.",
   "landing.cta": "Try the demo",

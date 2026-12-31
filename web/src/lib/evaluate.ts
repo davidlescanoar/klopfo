@@ -116,3 +116,13 @@ export function otherBlockers({ decisive, items }: Result): number | null {
 export type Answer = Verdict | "scam";
 export const answerTo = (posting: Posting, profile: Profile): Answer =>
   posting.scam ? "scam" : evaluate(posting, profile).verdict;
+
+/** Up to two other postings worth opening: the ones they can get into or, if there are none, the open questions. */
+export function alternatives(postings: Posting[], profile: Profile, current: string, discarded: string[]) {
+  const others = postings.filter((p) => p.id !== current && !p.duplicateOf && !discarded.includes(p.id));
+  for (const answer of ["yes", "maybe"] as const) {
+    const found = others.filter((p) => answerTo(p, profile) === answer).slice(0, 2);
+    if (found.length) return { answer, postings: found };
+  }
+  return null;
+}

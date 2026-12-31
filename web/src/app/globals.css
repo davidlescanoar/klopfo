@@ -1652,6 +1652,42 @@ textarea[aria-invalid="true"] {
   }
 }
 
+/* On a phone the door sits next to the answer, so the sentence behind it fits on the first screen. */
+@media (max-width: 959px) {
+  .job {
+    padding-inline: 4px;
+    text-align: left;
+  }
+  .answer {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 10px 0 0;
+    text-align: left;
+  }
+  .answer .door {
+    width: 100%;
+    margin: 0;
+  }
+  .answer h2,
+  .answer h2.long {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+  .answer .reason {
+    margin-inline: 0;
+    font-size: 1rem;
+  }
+  .for {
+    margin-inline: 0;
+  }
+  .estimate {
+    padding-inline: 4px;
+    text-align: left;
+  }
+}
+
 /* Computer. The same width as lib/useWide.ts. */
 @media (min-width: 960px) {
   html {
