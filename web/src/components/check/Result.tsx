@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PERSONAS } from "@/data/personas";
 import { type MessageKey } from "@/i18n";
 import { answerTo, evaluate, otherBlockers, type Reason } from "@/lib/evaluate";
+import { count } from "@/lib/stats";
 import { useStore } from "@/lib/store";
 import { useFocusOnOpen } from "@/lib/useFocusOnOpen";
 import { type Level, type Posting } from "@/lib/types";
@@ -30,6 +31,7 @@ export function Result({ posting }: { posting: Posting }) {
   const reason = (r: Reason) => t(`reason.${r.key}` as MessageKey, r.params);
   const answer = answerTo(posting, world.profile);
   const title = t(`verdict.${answer}`);
+  useEffect(() => count("answer", { job: posting.id, answer }), [posting.id, answer]);
   const others = otherBlockers(result);
   // On a computer the first requirement is already open next to the answer, so the sentence is not repeated.
   const proof = posting.scam ?? (wide ? null : result.decisive?.requirement);

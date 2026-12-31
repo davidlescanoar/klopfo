@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Fragment, useState } from "react";
 import { LOCALES } from "@/i18n";
+import { count } from "@/lib/stats";
 import { useStore } from "@/lib/store";
 import { groupOf, sentAt, type Group } from "@/lib/today";
 import { type Application } from "@/lib/types";
@@ -65,7 +66,14 @@ export function ApplicationsScreen() {
             </select>
             <Icon name="down" />
           </label>
-          <button className="btn qt" aria-label={t("apps.nachweis")} onClick={() => setReport(true)}>
+          <button
+            className="btn qt"
+            aria-label={t("apps.nachweis")}
+            onClick={() => {
+              setReport(true);
+              count("report");
+            }}
+          >
             <Icon name="file" />
             {t(wide ? "apps.nachweis" : "nachweis.short")}
           </button>

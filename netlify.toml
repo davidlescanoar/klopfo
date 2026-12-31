@@ -1,4 +1,5 @@
 # The address and e-mail for the legal notice are set on Netlify as IMPRINT_ADDRESS and IMPRINT_EMAIL, never here.
+# NEXT_PUBLIC_POSTHOG_KEY switches the visitor statistics on.
 [build]
   base = "web"
   command = "pnpm build"

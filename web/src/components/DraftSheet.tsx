@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { LANG_NAMES } from "@/i18n";
 import { draftText, type DraftKind } from "@/lib/draft";
+import { count } from "@/lib/stats";
 import { useStore } from "@/lib/store";
 import type { Application, EventKind, Lang } from "@/lib/types";
 import { Icon } from "./Icon";
@@ -18,6 +19,7 @@ export function DraftSheet({ kind, app, onClose }: { kind: DraftKind; app: Appli
     try {
       await navigator.clipboard.writeText(text);
       notify("toast.copied");
+      count("copy-message", { kind });
     } catch {
       // The clipboard is blocked over plain http on a phone.
       notify("toast.copyFailed");

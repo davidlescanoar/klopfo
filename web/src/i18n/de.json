@@ -262,6 +262,7 @@
   "legal.imprint": "Impressum",
   "legal.privacy": "Datenschutz",
   "legal.host": "Datenschutzerklärung von Netlify",
+  "legal.count": "Meine Besuche zählen",
   "legal.updated": "Stand: {date}",
   "imprint.law": "Angaben gemäß § 5 DDG",
   "imprint.email": "E-Mail",

@@ -5,6 +5,7 @@ import { PERSONAS } from "@/data/personas";
 import { findPosting } from "@/data/postings";
 import { translate, type MessageKey, type Params } from "@/i18n";
 import { answerTo, evaluate } from "@/lib/evaluate";
+import { count } from "@/lib/stats";
 import { LEVELS, type Lang, type Level } from "@/lib/types";
 import { Choice } from "../Choice";
 import { Climb } from "../drawings/Climb";
@@ -35,7 +36,16 @@ export function Sample({ lang }: { lang: Lang }) {
           <p>{t(`reason.${reason.key}` as MessageKey, reason.params)}</p>
         </div>
       </div>
-      <Choice legend={t("landing.level")} name="level" value={german} options={OPTIONS} onChange={setGerman} />
+      <Choice
+        legend={t("landing.level")}
+        name="level"
+        value={german}
+        options={OPTIONS}
+        onChange={(level) => {
+          setGerman(level);
+          count("level", { level });
+        }}
+      />
       <Climb lang={lang} have={german} need={NEED} initial={PERSON.first[0]} />
       <p className="label">{t("source.original")}</p>
       <p className="quote" lang={POSTING.textLang}>

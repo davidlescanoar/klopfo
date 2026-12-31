@@ -262,6 +262,7 @@
   "legal.imprint": "Aviso legal",
   "legal.privacy": "Privacidad",
   "legal.host": "Declaración de privacidad de Netlify",
+  "legal.count": "Contar mis visitas",
   "legal.updated": "Última actualización: {date}",
   "imprint.law": "Información según el § 5 DDG (ley alemana de servicios digitales)",
   "imprint.email": "Correo",

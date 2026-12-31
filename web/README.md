@@ -1,6 +1,6 @@
 # Web app
 
-Clickable prototype of Klopfo: Next.js and TypeScript, invented data, no backend. Everything stays in the browser.
+Clickable prototype of Klopfo: Next.js and TypeScript, invented data, no backend. What people do in the demo is saved in their browser; anonymous counts go to PostHog only when `NEXT_PUBLIC_POSTHOG_KEY` is set.
 
 ```sh
 pnpm install

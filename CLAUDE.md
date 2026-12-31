@@ -39,6 +39,7 @@ Always loaded:
 - Keep the scope closed: new ideas go to `private/IDEAS.md`, not into the current stage.
 - Add a technology only when a feature needs it and David can defend it in an interview.
 - Computer and phone matter equally: neither is a reduced version of the other, and both need excellent UI and UX. Check every screen at 390 px and at desktop width before calling it done.
+- When a technology, provider or feature changes, update in the same change everything that describes it: the privacy page and legal notice in all three languages, `docs/`, the READMEs, `netlify.toml` and the private notes. What the site says must always be true.
 - Run and look at the result. Report what was tested and what was not.
 - Make slow commands finish sooner: split them into independent parts and run those at the same time. Check scripts should take about a minute. Never skip a check, overload the computer or make results less reliable to save time.
 - Commit or push only when David asks. See "Commits".

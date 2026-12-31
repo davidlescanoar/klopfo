@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/types";
 import { LanguageMenu } from "../LanguageMenu";
 import { LegalLinks } from "../LegalLinks";
 import { Logo } from "../Logo";
+import { Visits } from "../Visits";
 
 interface Props {
   lang: Lang;
@@ -16,6 +17,7 @@ interface Props {
 export function SiteFrame({ lang, path = "", children }: Props) {
   return (
     <div className="site">
+      <Visits lang={lang} />
       <header className="site-top">
         <Link className="brand" href={`/${lang}`}>
           <Logo />

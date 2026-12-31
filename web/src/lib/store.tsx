@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { PERSONAS } from "@/data/personas";
 import { isLang, translate, type MessageKey, type Params } from "@/i18n";
+import { count } from "./stats";
 import type { EventKind, Lang, PersonaId, Posting, Profile, Status } from "./types";
 import * as w from "./world";
 
@@ -85,7 +86,10 @@ function useStoreValue(s: w.State) {
         write({ ...toast.undo, lang: s.lang });
         notify("toast.undone");
       },
-      setLang: (lang: Lang) => write({ ...s, lang }),
+      setLang: (lang: Lang) => {
+        count("language", { lang });
+        write({ ...s, lang });
+      },
       setPersona: (persona: PersonaId) => {
         write({ ...s, persona });
         setToast(null);
@@ -97,14 +101,26 @@ function useStoreValue(s: w.State) {
         write({ ...w.newState(s.lang, Date.now()), visited: true });
         setToast(null);
       },
-      setProfile: (patch: Partial<Profile>) => change({ ...world, profile: { ...world.profile, ...patch } }),
-      savePosting: (posting: Posting) => change(w.savePosting(world, posting, now()), "toast.saved"),
-      discardPosting: (id: string) => change(w.discardPosting(world, id), "toast.discarded"),
-      setStatus: (id: string, status: Status) =>
+      setProfile: (patch: Partial<Profile>) => {
+        // Which question, never the answer.
+        count("profile", { field: Object.keys(patch).join() });
+        change({ ...world, profile: { ...world.profile, ...patch } });
+      },
+      savePosting: (posting: Posting) => {
+        count("save", { job: posting.id });
+        change(w.savePosting(world, posting, now()), "toast.saved");
+      },
+      discardPosting: (id: string) => {
+        count("discard", { job: id });
+        change(w.discardPosting(world, id), "toast.discarded");
+      },
+      setStatus: (id: string, status: Status) => {
+        count("status", { status });
         change(
           w.setStatus(world, id, status, now()),
           status === "sent" ? "toast.sent" : status === "withdrawn" ? "toast.closed" : "toast.updated",
-        ),
+        );
+      },
       reopen: (id: string) => change(w.reopen(world, id), "toast.updated"),
       addEvent: (id: string, kind: EventKind) => change(w.addEvent(world, id, kind, now()), "toast.done"),
       postpone: (taskId: string) =>

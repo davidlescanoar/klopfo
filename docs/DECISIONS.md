@@ -10,6 +10,7 @@
 | Landing page | In the same app, one address per language, written at build time | Search engines and link previews can read it; it shares the design and the rules |
 | Hosting for the landing page and the demo | Netlify, free plan | It allows commercial use, stops at its limit instead of charging, runs this version of Next.js and includes the contact form. The free plan of Vercel is for non-commercial use only. Checked on 31 December 2026 |
 | Postal address in the legal notice | Set on the host (`IMPRINT_ADDRESS`, `IMPRINT_EMAIL`), never in the repository | The history of a public repository keeps it forever. Without both, the pages say so and stay out of search engines |
+| Visitor statistics | PostHog Cloud EU (Frankfurt), free plan, cookieless mode, without its script (`web/src/lib/stats.ts`) | Shows visits, paths and actions, keeps them for a year and stops at its limit instead of charging. Our own few lines send only what we choose: no cookies and nothing a person typed. It does not show countries or link visits on different days. Visitors can switch it off on the privacy page. Checked on 31 December 2026 |
 | Database | PostgreSQL with Row-Level Security; pgvector when long-text search needs it | Isolation is expensive to add later |
 | Exact data | Dates, degrees and deadlines in tables; semantic search only for long text | Exact questions need exact answers |
 | Cloud | AWS Frankfurt with Terraform, from stage 1 | EU region, reproducible |
@@ -27,7 +28,7 @@ Kafka, Elasticsearch, GraphQL and Kubernetes: the scale does not justify them. N
 |---|---|---|
 | Method | Test first for logic; bug fixes start with a failing test | Rules such as "Can I get in?" must be right |
 | Unit tests (web) | Node's built-in test runner on pure functions | Runs TypeScript directly, no extra dependency |
-| Browser tests | Playwright against its own production build (`.next-e2e`), at 390 px and desktop | Tests what people use |
+| Browser tests | Playwright against its own production build (`.next-e2e`), at 390 px and desktop | Tests what people use, and never reaches the real statistics |
 | Accessibility | axe on every screen, in 3 languages, light and dark; touch targets and overflow measured | The audience is not technical, and uses computers and phones |
 | CI | GitHub Actions: lint, types, unit, build, browser tests | Same checks for every change |
 | Format | Prettier, 120 columns | No discussion about style; small diffs |

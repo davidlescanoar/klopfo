@@ -113,6 +113,20 @@
   margin-top: 20px;
   font-style: normal;
 }
+.count-me {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.count-me input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--main);
+}
 .contact {
   margin-top: 16px;
   padding: 20px;

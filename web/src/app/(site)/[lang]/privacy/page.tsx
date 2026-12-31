@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CountMe } from "@/components/landing/CountMe";
 import { SiteFrame } from "@/components/landing/SiteFrame";
 import { formatDate, isLang, translate } from "@/i18n";
 import { HOST_PRIVACY, PRIVACY, UPDATED } from "@/legal/privacy";
@@ -21,12 +22,13 @@ export default async function Page({ params }: Props) {
     <SiteFrame lang={lang} path="/privacy">
       <article className="legal">
         <h1>{translate(lang, "legal.privacy")}</h1>
-        {PRIVACY[lang].map(({ title, text }) => (
+        {PRIVACY[lang].map(({ title, text, choice }) => (
           <section key={title}>
             <h2>{title}</h2>
             {text.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {choice && <CountMe label={translate(lang, "legal.count")} />}
           </section>
         ))}
         <p>

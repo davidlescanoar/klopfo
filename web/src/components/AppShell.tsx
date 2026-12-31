@@ -10,6 +10,7 @@ import { LanguageMenu } from "./LanguageMenu";
 import { LegalLinks } from "./LegalLinks";
 import { Logo } from "./Logo";
 import { Toast } from "./Toast";
+import { Visits } from "./Visits";
 
 const NAV: { href: string; key: MessageKey; icon: IconName }[] = [
   { href: "/today", key: "nav.today", icon: "today" },
@@ -22,6 +23,7 @@ function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   return (
     <div className="shell">
+      <Visits lang={lang} />
       <a className="skip" href="#main">
         {t("app.skip")}
       </a>

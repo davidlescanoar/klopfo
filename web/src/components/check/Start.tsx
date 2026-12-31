@@ -6,6 +6,7 @@ import { PERSONAS } from "@/data/personas";
 import { POSTINGS } from "@/data/postings";
 import { type MessageKey } from "@/i18n";
 import { answerTo } from "@/lib/evaluate";
+import { count } from "@/lib/stats";
 import { useStore } from "@/lib/store";
 import { type Level } from "@/lib/types";
 import { useWide } from "@/lib/useWide";
@@ -26,6 +27,7 @@ export function Start() {
   const level = (l: Level) => (l === "none" ? t("level.none") : l);
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (text.trim()) count("own-posting", { kind: /^https?:\/\/\S+$/.test(text.trim()) ? "link" : "text" });
     setError(text.trim() ? "check.cannot" : "check.empty");
   };
   return (

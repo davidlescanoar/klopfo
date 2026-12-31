@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { translate, type MessageKey } from "@/i18n";
+import { count } from "@/lib/stats";
 import type { Lang } from "@/lib/types";
 
 /** Netlify stores the message and forwards it. It finds the fields in public/__forms.html, so keep both in step. */
@@ -15,6 +16,7 @@ export function ContactForm({ lang }: { lang: Lang }) {
     try {
       const { ok } = await fetch("/__forms.html", { method: "POST", body });
       setState(ok ? "sent" : "failed");
+      if (ok) count("contact");
     } catch {
       setState("failed");
     }
