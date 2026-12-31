@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The browser tests use their own build, so that they never depend on the last one or on local settings.
+  distDir: process.env.NEXT_DIST_DIR,
   cacheComponents: true,
   partialPrefetching: true,
   // The front page opens in the browser's language, or in English when it is not one of the three.

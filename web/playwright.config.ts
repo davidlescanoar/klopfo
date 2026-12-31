@@ -14,5 +14,11 @@ export default defineConfig({
     { name: "phone", use: { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 850 } } },
   ],
-  webServer: { command: `pnpm start -p ${PORT}`, port: PORT, reuseExistingServer: false },
+  webServer: {
+    command: `pnpm build && pnpm start -p ${PORT}`,
+    port: PORT,
+    reuseExistingServer: false,
+    timeout: 180_000,
+    env: { NEXT_DIST_DIR: ".next-e2e" },
+  },
 });

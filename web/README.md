@@ -7,7 +7,7 @@ pnpm install
 pnpm dev                                  # http://localhost:3000
 pnpm check                                # format, lint, types and unit tests
 pnpm exec playwright install chromium     # once
-pnpm build && pnpm e2e                    # browser tests on the production build
+pnpm e2e                                  # browser tests on their own production build
 ```
 
 To open it on a phone, use the same Wi-Fi and go to `http://<computer-name>.local:3000`.

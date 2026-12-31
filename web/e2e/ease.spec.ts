@@ -57,6 +57,8 @@ test.describe("on any computer screen", () => {
       await page.goto("/check?job=auenblick");
       const label = page.locator(".inline .climb text").first();
       await expect(label).toBeVisible();
+      // The fallback font is smaller, and measuring before ours arrives fails now and then.
+      await page.evaluate(() => document.fonts.ready);
       const size = await label.evaluate((el) => el.getBoundingClientRect().height);
       expect(size, `climb label at ${width} px`).toBeGreaterThanOrEqual(13);
       const column = await page.locator(".inline mark").first().locator("..").boundingBox();
