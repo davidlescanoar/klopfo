@@ -1,5 +1,7 @@
-// Takes the pictures that social networks show for a shared link, from the real landing page.
+// Takes the pictures that social networks show for a shared link, from the real landing page,
+// and the icon that a phone puts on its home screen, from icon.svg.
 // Run it after a visible change: pnpm build && pnpm start, then node scripts/share-images.mjs
+import { readFile } from "node:fs/promises";
 import { chromium } from "@playwright/test";
 
 const CSS = `
@@ -21,4 +23,9 @@ for (const lang of ["en", "es", "de"]) {
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: new URL(`../public/share/${lang}.png`, import.meta.url).pathname });
 }
+// A phone rounds the corners itself, so this one is a full square.
+const icon = await readFile(new URL("../src/app/icon.svg", import.meta.url), "utf8");
+const page = await browser.newPage({ viewport: { width: 180, height: 180 } });
+await page.setContent(`<style>body { margin: 0 } svg { display: block }</style>${icon.replace(' rx="15"', "")}`);
+await page.screenshot({ path: new URL("../src/app/apple-icon.png", import.meta.url).pathname });
 await browser.close();
