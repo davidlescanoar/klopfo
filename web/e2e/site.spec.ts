@@ -1,4 +1,23 @@
+import { check } from "./check";
 import { expect, test } from "./fixtures";
+
+test.describe("an address that does not exist", () => {
+  test.use({ expectedProblem: /status of 404/ });
+  for (const path of ["/nope", "/fr/privacy", "/es/nope"]) {
+    test(`says so in the three languages and leads back: ${path}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      expect((await page.goto(path))?.status()).toBe(404);
+      await expect(page).toHaveTitle("Page not found · Klopfo");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page does not exist");
+      for (const text of ["Esta página no existe", "Diese Seite gibt es nicht"]) {
+        await expect(page.getByText(text)).toBeVisible();
+      }
+      await check(page, path);
+      await page.getByRole("link", { name: "Ir al inicio" }).click();
+      await expect(page).toHaveURL(/\/es$/);
+    });
+  }
+});
 
 test("a phone finds the logo for its home screen", async ({ page, request }) => {
   for (const path of ["/en", "/check"]) {

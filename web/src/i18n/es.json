@@ -9,6 +9,8 @@
   "app.back": "Volver",
   "error.title": "Algo salió mal",
   "error.text": "Reinicia la demo para seguir. Se borran los cambios que hiciste.",
+  "missing.title": "Esta página no existe",
+  "missing.home": "Ir al inicio",
   "nav.label": "Secciones",
   "nav.today": "Hoy",
   "nav.check": "¿Puedo entrar?",

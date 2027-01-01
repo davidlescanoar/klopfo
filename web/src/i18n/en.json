@@ -9,6 +9,8 @@
   "app.back": "Back",
   "error.title": "Something went wrong",
   "error.text": "Restart the demo to continue. The changes you made will be removed.",
+  "missing.title": "This page does not exist",
+  "missing.home": "Go to the start page",
   "nav.label": "Sections",
   "nav.today": "Today",
   "nav.check": "Can I get in?",

@@ -9,6 +9,8 @@
   "app.back": "Zurück",
   "error.title": "Etwas ist schiefgelaufen",
   "error.text": "Starte die Demo neu, um weiterzumachen. Deine Änderungen gehen dabei verloren.",
+  "missing.title": "Diese Seite gibt es nicht",
+  "missing.home": "Zur Startseite",
   "nav.label": "Bereiche",
   "nav.today": "Heute",
   "nav.check": "Passt das?",
