@@ -24,8 +24,10 @@ test("the browser gets the protections it only applies when asked", async ({ req
     const headers = (await request.get(path)).headers();
     expect(headers["x-content-type-options"]).toBe("nosniff");
     expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
-    // The only other server that a page may send anything to is the one for the statistics.
-    expect(headers["content-security-policy"]).toContain("connect-src 'self' https://eu.i.posthog.com;");
+    // The only other servers that a page may contact are the ones for the statistics.
+    expect(headers["content-security-policy"]).toContain(
+      "connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com;",
+    );
     expect(headers["x-powered-by"]).toBeUndefined();
   }
 });

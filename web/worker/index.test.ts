@@ -55,6 +55,18 @@ test("the front page keeps where a visit came from", async () => {
   assert.equal(response.headers.get("location"), `${SITE}/de?utm_source=reddit`);
 });
 
+test("the country is two letters, or nothing when it is not known", async () => {
+  for (const [code, said] of [
+    ["DE", "DE"],
+    ["XX", ""],
+    ["T1", ""],
+    [undefined, ""],
+  ]) {
+    const request = Object.assign(new Request(`${SITE}/api/country`), { cf: { country: code } });
+    assert.equal(await (await worker.fetch(request, setup().env)).text(), said);
+  }
+});
+
 test("everything else is a file", async () => {
   assert.equal(await (await open("/es")).text(), "a page");
 });

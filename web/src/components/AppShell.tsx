@@ -9,6 +9,7 @@ import { Icon, type IconName } from "./Icon";
 import { LanguageMenu } from "./LanguageMenu";
 import { LegalLinks } from "./LegalLinks";
 import { Logo } from "./Logo";
+import { StatsQuestion } from "./StatsQuestion";
 import { Toast } from "./Toast";
 import { Visits } from "./Visits";
 
@@ -54,6 +55,7 @@ function Shell({ children }: { children: ReactNode }) {
           <LegalLinks lang={lang} />
         </footer>
       </main>
+      <StatsQuestion lang={lang} />
       <Toast />
     </div>
   );

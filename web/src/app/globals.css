@@ -1581,6 +1581,35 @@ textarea[aria-invalid="true"] {
   outline-color: currentColor;
 }
 
+.ask {
+  position: fixed;
+  z-index: 9;
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom));
+  padding: 16px 18px;
+  font-size: 0.875rem;
+  animation: arrive 0.16s ease-out;
+}
+.shell .ask {
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 12px);
+}
+/* Nothing covers an answer and its buttons: the question waits for the next page. */
+.shell:has(.dock) .ask {
+  display: none;
+}
+.ask h2 {
+  font-size: 1rem;
+}
+.ask p {
+  margin-top: 4px;
+  color: var(--ink2);
+}
+.ask div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 /* Loading */
 .boot {
   padding: 92px 16px 0;
@@ -1712,7 +1741,20 @@ textarea[aria-invalid="true"] {
 }
 
 /* Computer. The same width as lib/useWide.ts. */
+@media (min-width: 600px) {
+  .ask {
+    right: auto;
+    width: 400px;
+  }
+  .shell .ask {
+    inset-inline: auto 12px;
+  }
+}
+
 @media (min-width: 960px) {
+  .shell .ask {
+    bottom: 12px;
+  }
   html {
     scroll-padding-block: 24px;
   }

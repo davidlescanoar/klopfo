@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { visit } from "./stats.ts";
 
-const page = { host: "klopfo.com", path: "/check", search: "", referrer: "", lang: "es", agent: "Firefox" };
+const page = {
+  host: "klopfo.com",
+  path: "/check",
+  search: "",
+  referrer: "",
+  lang: "es",
+  agent: "Firefox",
+  country: "",
+};
 
 test("a visit says which page, in which language, on what kind of device and where it came from", () => {
   assert.deepEqual(visit("key", { ...page, referrer: "https://www.linkedin.com/feed/?user=123" }), {
@@ -32,6 +40,13 @@ test("of the address only the campaign is kept, never what someone typed", () =>
   assert.equal(properties.utm_campaign, "post-1");
   assert.equal(properties.$current_url, "https://klopfo.com/check");
   assert.ok(!JSON.stringify(properties).includes("secret"));
+});
+
+test("the country is told by its code and its name, and left out when it is not known", () => {
+  const { properties } = visit("key", { ...page, country: "UY" });
+  assert.equal(properties.$geoip_country_code, "UY");
+  assert.equal(properties.$geoip_country_name, "Uruguay");
+  assert.ok(!("$geoip_country_code" in visit("key", page).properties));
 });
 
 test("moving inside the site, or no referrer, counts as a direct visit", () => {

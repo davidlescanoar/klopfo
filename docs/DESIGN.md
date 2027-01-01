@@ -122,6 +122,7 @@ A message with Undo stays 8 seconds; without Undo, 3 seconds.
 | Row `.row` in `.card.list` | Icon circle, title, explanation |
 | Quote `mark` | Original sentence, then the translation if the interface uses another language |
 | `Sheet` | Native `dialog`: focus, Escape and return of focus come from the browser. Close it before it leaves the page (layout effect), or the focus is lost |
+| `StatsQuestion` | Asks once for cookies, in a small card above the bottom bar. Both answers are quiet buttons of the same size. It waits while an answer with its buttons is on screen |
 | `Toast` | Dark on light, light on dark. Also rendered inside an open sheet, which would cover it |
 | `PostingRow` | A posting with its small door and answer: example list and "You can get into these" |
 | `ProfileForm` | On screen on the start page of a computer; in a sheet everywhere else |

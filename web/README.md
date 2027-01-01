@@ -1,6 +1,6 @@
 # Web app
 
-Clickable prototype of Klopfo: Next.js and TypeScript, invented data. Every page is a file; `worker` holds the little that needs a program. What people do in the demo is saved in their browser; anonymous counts go to PostHog only when `NEXT_PUBLIC_POSTHOG_KEY` is set.
+Clickable prototype of Klopfo: Next.js and TypeScript, invented data. Every page is a file; `worker` holds the little that needs a program. What people do in the demo is saved in their browser; statistics go to PostHog only when `NEXT_PUBLIC_POSTHOG_KEY` is set, and use cookies only after a yes.
 
 ```sh
 pnpm install

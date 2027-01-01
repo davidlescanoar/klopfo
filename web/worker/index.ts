@@ -1,4 +1,4 @@
-/** The little that a file cannot do: choose the language of the front page and pass on a message. */
+/** The little that a file cannot do: choose the language of the front page, say the country and pass on a message. */
 
 export interface Email {
   from: string;
@@ -27,6 +27,14 @@ const answer = (status: number) => new Response(null, { status });
 function frontPage(request: Request, url: URL) {
   const lang = /^(es|de)\b/i.exec(request.headers.get("accept-language") ?? "")?.[1].toLowerCase() ?? "en";
   return new Response(null, { status: 307, headers: { location: `${url.origin}/${lang}${url.search}` } });
+}
+
+/** The country of the visit, for the statistics. The IP address it comes from goes no further. */
+function country(request: Request) {
+  const code = (request as Request & { cf?: { country?: string } }).cf?.country ?? "";
+  // XX is unknown and T1 is the Tor network.
+  const known = /^[A-Z]{2}$/.test(code) && code !== "XX";
+  return new Response(known ? code : "", { headers: { "cache-control": "no-store", "content-type": "text/plain" } });
 }
 
 /** Nothing is stored here: the message goes to the mailbox, or the person is told that it did not. */
@@ -59,6 +67,7 @@ const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/") return frontPage(request, url);
+    if (url.pathname === "/api/country") return country(request);
     if (url.pathname === "/api/contact") return contact(request, url, env);
     return env.ASSETS.fetch(request);
   },

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CountMe } from "@/components/landing/CountMe";
 import { SiteFrame } from "@/components/landing/SiteFrame";
+import { StatsChoice } from "@/components/landing/StatsChoice";
 import { formatDate, isLang, translate } from "@/i18n";
 import { HOST_PRIVACY, PRIVACY, UPDATED } from "@/legal/privacy";
 
@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
             {text.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
-            {choice && <CountMe label={translate(lang, "legal.count")} />}
+            {choice && <StatsChoice lang={lang} />}
           </section>
         ))}
         <p>

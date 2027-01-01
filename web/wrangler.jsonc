@@ -1,4 +1,4 @@
-// Cloudflare serves the files in "out" and runs worker/index.ts for the two addresses that need a program.
+// Cloudflare serves the files in "out" and runs worker/index.ts for the few addresses that need a program.
 // The build there gets IMPRINT_ADDRESS, IMPRINT_EMAIL and NEXT_PUBLIC_POSTHOG_KEY; the postal address is never in here.
 {
   "$schema": "node_modules/wrangler/config-schema.json",

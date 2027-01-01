@@ -5,7 +5,7 @@
 
 ## Scope
 - Next.js + TypeScript in `web/`, designed for computer and phone alike, so the screens can become the real app.
-- Fictional data in local typed fixtures. No backend, login or AI calls. Visits and a few actions are counted without cookies, and people can switch that off.
+- Fictional data in local typed fixtures. No backend, login or AI calls. Visits and a few actions are counted without cookies; returning visits, clicks and recordings only after a yes. People can change or switch off both.
 - Interface in Spanish, English and German, with copy in translation files from the start.
 - Reachable from a phone on the same Wi-Fi.
 - Mark it visibly as a demo. "Can I get in?" returns prepared examples; pasting other text must say that the demo cannot analyse it.

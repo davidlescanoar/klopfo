@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/types";
 interface Section {
   title: string;
   text: string[];
-  /** Followed by the box to stay out of the statistics. */
+  /** Followed by the choice about the statistics. */
   choice?: true;
 }
 
@@ -16,7 +16,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "In short",
       text: [
-        "No account, no cookies and no advertising. We count visits and a few actions to improve Klopfo, without knowing who you are. You can switch that off below.",
+        "No account and no advertising. We count visits and a few actions without cookies and without knowing who you are. Only if you agree do we also use cookies and record visits. You decide below.",
       ],
     },
     {
@@ -40,9 +40,17 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Visitor statistics",
       text: [
-        "We use PostHog (PostHog, Inc., United States) to learn which pages are useful. The data is stored on servers in Frankfurt, Germany. When you open a page or use a function, your browser sends the page, its language, the kind of device, the website you came from and the action, for example “saved a posting”. We never send what you type.",
+        "We use PostHog (PostHog, Inc., United States) to learn which pages are useful. The data is stored on servers in Frankfurt, Germany. When you open a page or use a function, your browser sends the page, its language, the kind of device, the country, the website you came from and the action, for example “saved a posting”. We never send what you type. Cloudflare works out the country from your IP address.",
         "As with every request, PostHog also receives your IP address and details about your browser. From these it works out a code without your name that recognises your visits on the same day. According to PostHog, the IP address is not stored with the statistics, and the key for the code is deleted, so that visits on different days cannot be linked. If data is processed in the United States, PostHog states that it takes part in the EU-US Data Privacy Framework and uses the EU standard contractual clauses. The statistics are kept for up to one year.",
-        "The legal basis is the legitimate interest in improving the site (Art. 6(1)(f) GDPR). You can object at any time: clear the box below. We also respect browsers that send the Global Privacy Control signal.",
+        "The legal basis is the legitimate interest in improving the site (Art. 6(1)(f) GDPR). You can object at any time: choose “Nothing” below. We also respect browsers that send the Global Privacy Control signal: then we count nothing and ask nothing.",
+      ],
+    },
+    {
+      title: "Only if you agree",
+      text: [
+        "With your consent, PostHog also sets a cookie and saves data in your browser, for up to one year. They hold a random number that recognises you when you come back, not your name. We then also see where you click and scroll, how fast pages load, your approximate location, and a recording of your visit: what was on the screen and how you moved through it. What you type into a field is hidden in the recording.",
+        "Recordings are deleted after 30 days at the latest, the other statistics after up to one year. The legal basis is your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG).",
+        "You can take your consent back here at any time. We then delete the cookie and the data in your browser. What was done before stays lawful. Klopfo works the same whatever you choose.",
       ],
       choice: true,
     },
@@ -66,7 +74,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "En pocas palabras",
       text: [
-        "Sin cuenta, sin cookies y sin publicidad. Contamos las visitas y algunas acciones para mejorar Klopfo, sin saber quién eres. Puedes desactivarlo más abajo.",
+        "Sin cuenta y sin publicidad. Contamos las visitas y algunas acciones sin cookies y sin saber quién eres. Solo si aceptas usamos también cookies y grabamos visitas. Tú decides más abajo.",
       ],
     },
     {
@@ -90,9 +98,17 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Estadísticas de visitas",
       text: [
-        "Usamos PostHog (PostHog, Inc., Estados Unidos) para saber qué páginas son útiles. Los datos se guardan en servidores de Fráncfort, Alemania. Cuando abres una página o usas una función, tu navegador envía la página, su idioma, el tipo de dispositivo, el sitio desde el que llegaste y la acción, por ejemplo «guardó una oferta». Nunca enviamos lo que escribes.",
+        "Usamos PostHog (PostHog, Inc., Estados Unidos) para saber qué páginas son útiles. Los datos se guardan en servidores de Fráncfort, Alemania. Cuando abres una página o usas una función, tu navegador envía la página, su idioma, el tipo de dispositivo, el país, el sitio desde el que llegaste y la acción, por ejemplo «guardó una oferta». Nunca enviamos lo que escribes. Cloudflare deduce el país a partir de tu dirección IP.",
         "Como en cualquier conexión, PostHog también recibe tu dirección IP y datos de tu navegador. Con ellos calcula un código sin tu nombre que reconoce tus visitas de un mismo día. Según PostHog, la dirección IP no se guarda con las estadísticas y la clave del código se borra, de modo que no se pueden relacionar visitas de días distintos. Si se tratan datos en Estados Unidos, PostHog declara que participa en el Marco de Privacidad de Datos UE-EE. UU. y que usa las cláusulas contractuales tipo de la UE. Las estadísticas se guardan hasta un año.",
-        "La base legal es el interés legítimo en mejorar el sitio (art. 6.1.f del RGPD). Puedes oponerte cuando quieras: desmarca la casilla de abajo. También respetamos los navegadores que envían la señal Global Privacy Control.",
+        "La base legal es el interés legítimo en mejorar el sitio (art. 6.1.f del RGPD). Puedes oponerte cuando quieras: elige «Nada» más abajo. También respetamos los navegadores que envían la señal Global Privacy Control: en ese caso no contamos ni preguntamos nada.",
+      ],
+    },
+    {
+      title: "Solo si aceptas",
+      text: [
+        "Con tu consentimiento, PostHog también guarda una cookie y datos en tu navegador, hasta un año. Contienen un número al azar que te reconoce cuando vuelves, no tu nombre. Así vemos también dónde haces clic y hasta dónde bajas, cuánto tardan en cargar las páginas, tu ubicación aproximada y una grabación de tu visita: qué había en la pantalla y cómo te moviste por ella. Lo que escribes en un campo queda oculto en la grabación.",
+        "Las grabaciones se borran como máximo a los 30 días; las demás estadísticas, como máximo al año. La base legal es tu consentimiento (art. 6.1.a del RGPD y § 25.1 TDDDG).",
+        "Puedes retirar tu consentimiento aquí cuando quieras. Entonces borramos la cookie y los datos de tu navegador. Lo hecho hasta ese momento sigue siendo lícito. Klopfo funciona igual, elijas lo que elijas.",
       ],
       choice: true,
     },
@@ -116,7 +132,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Kurz gesagt",
       text: [
-        "Kein Konto, keine Cookies und keine Werbung. Wir zählen Besuche und einige Aktionen, um Klopfo zu verbessern, ohne zu wissen, wer du bist. Das kannst du unten abschalten.",
+        "Kein Konto und keine Werbung. Wir zählen Besuche und einige Aktionen ohne Cookies und ohne zu wissen, wer du bist. Nur wenn du zustimmst, verwenden wir auch Cookies und zeichnen Besuche auf. Das entscheidest du unten.",
       ],
     },
     {
@@ -140,9 +156,17 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Besucherstatistik",
       text: [
-        "Wir verwenden PostHog (PostHog, Inc., USA), um zu erfahren, welche Seiten nützlich sind. Die Daten werden auf Servern in Frankfurt gespeichert. Wenn du eine Seite öffnest oder eine Funktion nutzt, sendet dein Browser die Seite, ihre Sprache, die Art des Geräts, die Website, von der du kommst, und die Aktion, zum Beispiel „Anzeige gespeichert“. Was du eintippst, senden wir nie.",
+        "Wir verwenden PostHog (PostHog, Inc., USA), um zu erfahren, welche Seiten nützlich sind. Die Daten werden auf Servern in Frankfurt gespeichert. Wenn du eine Seite öffnest oder eine Funktion nutzt, sendet dein Browser die Seite, ihre Sprache, die Art des Geräts, das Land, die Website, von der du kommst, und die Aktion, zum Beispiel „Anzeige gespeichert“. Was du eintippst, senden wir nie. Das Land ermittelt Cloudflare aus deiner IP-Adresse.",
         "Wie bei jeder Verbindung erhält PostHog auch deine IP-Adresse und Angaben zu deinem Browser. Daraus wird ein Code ohne deinen Namen berechnet, der deine Besuche am selben Tag wiedererkennt. Laut PostHog wird die IP-Adresse nicht mit der Statistik gespeichert und der Schlüssel für den Code gelöscht, sodass sich Besuche an verschiedenen Tagen nicht verbinden lassen. Falls Daten in den USA verarbeitet werden, gibt PostHog an, am EU-US Data Privacy Framework teilzunehmen und die Standardvertragsklauseln der EU zu verwenden. Die Statistik wird bis zu einem Jahr aufbewahrt.",
-        "Rechtsgrundlage ist das berechtigte Interesse, die Website zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Du kannst jederzeit widersprechen: Entferne unten das Häkchen. Wir beachten auch Browser, die das Signal Global Privacy Control senden.",
+        "Rechtsgrundlage ist das berechtigte Interesse, die Website zu verbessern (Art. 6 Abs. 1 lit. f DSGVO). Du kannst jederzeit widersprechen: Wähle unten „Nichts“. Wir beachten auch Browser, die das Signal Global Privacy Control senden: Dann zählen und fragen wir nichts.",
+      ],
+    },
+    {
+      title: "Nur wenn du zustimmst",
+      text: [
+        "Mit deiner Einwilligung setzt PostHog auch ein Cookie und speichert Daten in deinem Browser, bis zu einem Jahr lang. Sie enthalten eine zufällige Nummer, die dich bei deinem nächsten Besuch wiedererkennt, nicht deinen Namen. Dann sehen wir auch, wo du klickst und wie weit du scrollst, wie schnell die Seiten laden, deinen ungefähren Standort und eine Aufzeichnung deines Besuchs: was auf dem Bildschirm war und wie du dich darin bewegt hast. Was du in ein Feld eintippst, ist in der Aufzeichnung verborgen.",
+        "Aufzeichnungen werden spätestens nach 30 Tagen gelöscht, die übrige Statistik nach bis zu einem Jahr. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG).",
+        "Du kannst deine Einwilligung hier jederzeit widerrufen. Dann löschen wir das Cookie und die Daten in deinem Browser. Was bis dahin geschehen ist, bleibt rechtmäßig. Klopfo funktioniert gleich, egal wie du dich entscheidest.",
       ],
       choice: true,
     },

@@ -5,6 +5,7 @@ import type { Lang } from "@/lib/types";
 import { LanguageMenu } from "../LanguageMenu";
 import { LegalLinks } from "../LegalLinks";
 import { Logo } from "../Logo";
+import { StatsQuestion } from "../StatsQuestion";
 import { Visits } from "../Visits";
 
 interface Props {
@@ -30,6 +31,7 @@ export function SiteFrame({ lang, path = "", children }: Props) {
         <span>{translate(lang, "landing.by")}</span>
         <LegalLinks lang={lang} />
       </footer>
+      {path !== "/privacy" && <StatsQuestion lang={lang} />}
     </div>
   );
 }
