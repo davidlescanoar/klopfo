@@ -15,7 +15,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 850 } } },
   ],
   webServer: {
-    command: `pnpm build && pnpm start -p ${PORT}`,
+    command: `pnpm build && pnpm exec wrangler dev --port ${PORT} --assets .next-e2e`,
     port: PORT,
     reuseExistingServer: false,
     timeout: 180_000,

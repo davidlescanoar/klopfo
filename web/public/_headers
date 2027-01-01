@@ -1,0 +1,11 @@
+# What a page may load and contact. Next.js writes small scripts into each page, so inline ones must be allowed;
+# even then, nothing can be loaded from another site, and data can only go to this site and to the statistics.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://eu.i.posthog.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The name of these files changes with their content.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -8,7 +8,7 @@ interface Section {
 }
 
 export const UPDATED = "2027-01-01";
-export const HOST_PRIVACY = "https://www.netlify.com/privacy/";
+export const HOST_PRIVACY = "https://www.cloudflare.com/privacypolicy/";
 
 /** Kept apart from the interface texts, so that the browser does not download it with every page. */
 export const PRIVACY: Record<Lang, Section[]> = {
@@ -26,8 +26,8 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "When you open a page",
       text: [
-        "The site is hosted by Netlify, Inc. in the United States. To deliver a page and keep the service secure, Netlify processes your IP address, the time, the page and details about your browser.",
-        "The legal basis is the legitimate interest in a working and secure site (Art. 6(1)(f) GDPR). Netlify states that it takes part in the EU-US Data Privacy Framework and uses the EU standard contractual clauses. How long it keeps this data is set out in its privacy statement.",
+        "The site is hosted by Cloudflare, Inc. (United States), which delivers it from data centres around the world. To deliver a page and keep the service secure, Cloudflare processes your IP address, the time, the page and details about your browser.",
+        "The legal basis is the legitimate interest in a working and secure site (Art. 6(1)(f) GDPR). Cloudflare states that it takes part in the EU-US Data Privacy Framework and uses the EU standard contractual clauses. We do not keep a log of visits ourselves. Cloudflare explains how it handles this data in its privacy policy.",
       ],
     },
     {
@@ -49,7 +49,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "When you write to us",
       text: [
-        "If you use the contact form or send an e-mail, we use your address and your message only to answer you (Art. 6(1)(f) GDPR, or (b) when it is about a contract). Messages from the form are stored at Netlify and forwarded to our mailbox.",
+        "If you use the contact form or send an e-mail, we use your address and your message only to answer you (Art. 6(1)(f) GDPR, or (b) when it is about a contract). Cloudflare passes messages from the form on to our mailbox and may keep a copy for about seven days. To stop misuse, it also counts how many messages come from one IP address within a minute.",
         "Our mailbox is at Zoho (Zoho Corporation GmbH, Germany), in its EU data centre. Zoho states that data may also be processed in other countries where it operates, for example for support, and that it then uses contracts based on the EU standard contractual clauses.",
         "We delete messages at the latest 6 months after the last message, unless the law requires us to keep them. You can ask us to delete them earlier.",
       ],
@@ -76,8 +76,8 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Cuando abres una página",
       text: [
-        "El sitio está alojado en Netlify, Inc., en Estados Unidos. Para entregar una página y mantener seguro el servicio, Netlify trata tu dirección IP, la hora, la página y datos de tu navegador.",
-        "La base legal es el interés legítimo en que el sitio funcione y sea seguro (art. 6.1.f del RGPD). Netlify declara que participa en el Marco de Privacidad de Datos UE-EE. UU. y que usa las cláusulas contractuales tipo de la UE. Cuánto tiempo guarda estos datos figura en su declaración de privacidad.",
+        "El sitio está alojado en Cloudflare, Inc. (Estados Unidos), que lo entrega desde centros de datos de todo el mundo. Para entregar una página y mantener seguro el servicio, Cloudflare trata tu dirección IP, la hora, la página y datos de tu navegador.",
+        "La base legal es el interés legítimo en que el sitio funcione y sea seguro (art. 6.1.f del RGPD). Cloudflare declara que participa en el Marco de Privacidad de Datos UE-EE. UU. y que usa las cláusulas contractuales tipo de la UE. Nosotros no guardamos un registro de las visitas. Cloudflare explica cómo trata estos datos en su política de privacidad.",
       ],
     },
     {
@@ -99,7 +99,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Cuando nos escribes",
       text: [
-        "Si usas el formulario de contacto o envías un correo, usamos tu dirección y tu mensaje solo para responderte (art. 6.1.f del RGPD, o 6.1.b si se trata de un contrato). Los mensajes del formulario se guardan en Netlify y se reenvían a nuestro correo.",
+        "Si usas el formulario de contacto o envías un correo, usamos tu dirección y tu mensaje solo para responderte (art. 6.1.f del RGPD, o 6.1.b si se trata de un contrato). Cloudflare envía los mensajes del formulario a nuestro correo y puede guardar una copia durante unos siete días. Para evitar abusos, también cuenta cuántos mensajes llegan desde una misma dirección IP en un minuto.",
         "Nuestro correo está en Zoho (Zoho Corporation GmbH, Alemania), en su centro de datos de la UE. Zoho declara que los datos también pueden tratarse en otros países donde opera, por ejemplo para dar soporte, y que en ese caso usa contratos basados en las cláusulas contractuales tipo de la UE.",
         "Borramos los mensajes como máximo 6 meses después del último mensaje, salvo que la ley nos obligue a conservarlos. Puedes pedirnos que los borremos antes.",
       ],
@@ -126,8 +126,8 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Wenn du eine Seite öffnest",
       text: [
-        "Die Website wird von Netlify, Inc. in den USA gehostet. Um eine Seite auszuliefern und den Dienst sicher zu halten, verarbeitet Netlify deine IP-Adresse, die Uhrzeit, die Seite und Angaben zu deinem Browser.",
-        "Rechtsgrundlage ist das berechtigte Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Netlify gibt an, am EU-US Data Privacy Framework teilzunehmen und die Standardvertragsklauseln der EU zu verwenden. Wie lange Netlify diese Daten speichert, steht in dessen Datenschutzerklärung.",
+        "Die Website wird von Cloudflare, Inc. (USA) gehostet und aus Rechenzentren in aller Welt ausgeliefert. Um eine Seite auszuliefern und den Dienst sicher zu halten, verarbeitet Cloudflare deine IP-Adresse, die Uhrzeit, die Seite und Angaben zu deinem Browser.",
+        "Rechtsgrundlage ist das berechtigte Interesse an einer funktionierenden und sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Cloudflare gibt an, am EU-US Data Privacy Framework teilzunehmen und die Standardvertragsklauseln der EU zu verwenden. Wir selbst führen kein Protokoll der Besuche. Wie Cloudflare mit diesen Daten umgeht, steht in dessen Datenschutzerklärung.",
       ],
     },
     {
@@ -149,7 +149,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Wenn du uns schreibst",
       text: [
-        "Wenn du das Kontaktformular nutzt oder eine E-Mail schickst, verwenden wir deine Adresse und deine Nachricht nur, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO oder lit. b, wenn es um einen Vertrag geht). Nachrichten aus dem Formular werden bei Netlify gespeichert und an unser Postfach weitergeleitet.",
+        "Wenn du das Kontaktformular nutzt oder eine E-Mail schickst, verwenden wir deine Adresse und deine Nachricht nur, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO oder lit. b, wenn es um einen Vertrag geht). Cloudflare leitet Nachrichten aus dem Formular an unser Postfach weiter und kann etwa sieben Tage lang eine Kopie aufbewahren. Um Missbrauch zu verhindern, wird dabei auch gezählt, wie viele Nachrichten innerhalb einer Minute von einer IP-Adresse kommen.",
         "Unser Postfach liegt bei Zoho (Zoho Corporation GmbH, Deutschland), im Rechenzentrum in der EU. Zoho gibt an, dass Daten auch in anderen Ländern verarbeitet werden können, in denen Zoho tätig ist, zum Beispiel für den Support, und dass dann Verträge auf Grundlage der Standardvertragsklauseln der EU gelten.",
         "Wir löschen Nachrichten spätestens 6 Monate nach der letzten Nachricht, außer wenn wir sie gesetzlich aufbewahren müssen. Du kannst uns bitten, sie früher zu löschen.",
       ],

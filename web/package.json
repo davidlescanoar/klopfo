@@ -7,12 +7,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "wrangler dev --ip 0.0.0.0 --port 3000",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"worker/*.test.ts\"",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "e2e": "playwright test",
     "prepare": "git config core.hooksPath .githooks || true"
@@ -31,7 +31,8 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
     "prettier": "^3.10.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.177.0"
   },
   "packageManager": "pnpm@10.14.0"
 }

@@ -29,7 +29,8 @@ for (const [lang, names] of Object.entries(NAMES)) {
 test("the privacy page names every company that receives data", async ({ request }) => {
   for (const lang of Object.keys(NAMES)) {
     const html = await (await request.get(`/${lang}/privacy`)).text();
-    for (const company of ["Netlify, Inc.", "PostHog, Inc.", "Zoho Corporation GmbH"]) expect(html).toContain(company);
+    for (const company of ["Cloudflare, Inc.", "PostHog, Inc.", "Zoho Corporation GmbH"])
+      expect(html).toContain(company);
   }
 });
 
@@ -55,7 +56,7 @@ test.describe("when the host fails", () => {
   test("a message is sent once, and a failure keeps the text", async ({ page }) => {
     let status = 500;
     let sent = "";
-    await page.route("**/__forms.html", (route) => {
+    await page.route("**/api/contact", (route) => {
       sent = route.request().postData() ?? "";
       return route.fulfill({ status, body: "" });
     });
@@ -70,7 +71,6 @@ test.describe("when the host fails", () => {
     await page.getByRole("button", { name: "Send message" }).click();
     await expect(page.locator(".contact")).toContainText("Your message was sent");
     expect(Object.fromEntries(new URLSearchParams(sent))).toEqual({
-      "form-name": "contact",
       website: "",
       email: "lucia@example.com",
       message: "Hello & thanks",
@@ -78,12 +78,14 @@ test.describe("when the host fails", () => {
   });
 });
 
-test("the host knows every field of the contact form", async ({ request, page }) => {
-  // Netlify only accepts fields that it found in this static file at build time.
-  const html = await (await request.get("/__forms.html")).text();
+test("a message from the form reaches the program that sends it", async ({ page }) => {
   await page.goto("/en/imprint");
-  const names = await page.locator(".contact [name]").evaluateAll((els) => els.map((el) => el.getAttribute("name")!));
-  for (const name of names) expect(html).toContain(name === "form-name" ? 'name="contact"' : `name="${name}"`);
+  await page.getByLabel("Your e-mail").fill("lucia@example.com");
+  await page.getByLabel("Message").fill("Hello");
+  const answer = page.waitForResponse("**/api/contact");
+  await page.getByRole("button", { name: "Send message" }).click();
+  expect((await answer).status()).toBe(204);
+  await expect(page.locator(".contact")).toContainText("Your message was sent");
 });
 
 test("a shared link shows a picture in its language", async ({ request }) => {

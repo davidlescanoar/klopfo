@@ -1,0 +1,21 @@
+// Cloudflare serves the files in "out" and runs worker/index.ts for the two addresses that need a program.
+// The build there gets IMPRINT_ADDRESS, IMPRINT_EMAIL and NEXT_PUBLIC_POSTHOG_KEY; the postal address is never in here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "klopfo",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-15",
+  "send_metrics": false,
+  "assets": {
+    "directory": "out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/api/*"],
+  },
+  "send_email": [{ "name": "EMAIL", "destination_address": "hello@klopfo.com" }],
+  "vars": { "CONTACT_FROM": "form@klopfo.com", "CONTACT_TO": "hello@klopfo.com" },
+  // Five messages a minute from one connection.
+  "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1", "simple": { "limit": 5, "period": 60 } }],
+  // No log of who visits.
+  "observability": { "enabled": false },
+}

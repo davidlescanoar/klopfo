@@ -11,6 +11,8 @@ interface Props {
 }
 
 export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+/** Any other word is not a language, but an address that does not exist. */
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
