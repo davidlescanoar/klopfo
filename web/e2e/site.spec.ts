@@ -19,6 +19,17 @@ test.describe("an address that does not exist", () => {
   }
 });
 
+test("the browser gets the protections it only applies when asked", async ({ request }) => {
+  for (const path of ["/en", "/check"]) {
+    const headers = (await request.get(path)).headers();
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
+    // The only other server that a page may send anything to is the one for the statistics.
+    expect(headers["content-security-policy"]).toContain("connect-src 'self' https://eu.i.posthog.com;");
+    expect(headers["x-powered-by"]).toBeUndefined();
+  }
+});
+
 test("a phone finds the logo for its home screen", async ({ page, request }) => {
   for (const path of ["/en", "/check"]) {
     await page.goto(path);
