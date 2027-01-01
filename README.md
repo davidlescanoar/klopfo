@@ -4,6 +4,8 @@
 
 A job search copilot for international professionals, on the computer and on the phone. The name comes from the German *klopfen*, to knock on a door.
 
+**[Try the demo at klopfo.com](https://klopfo.com)**: invented data, no account.
+
 | Which jobs fit me? | Why not this one? | What do I do today? | Where is everything? |
 |---|---|---|---|
 | ![Example postings, each with its answer](docs/images/examples.png) | ![The answer "Not now", with the sentence that decided it](docs/images/not-now.png) | ![One main task for today](docs/images/today.png) | ![Applications grouped by whose turn it is](docs/images/applications.png) |
@@ -32,7 +34,7 @@ Needs Node 26 and pnpm 10.
 ```sh
 cd web
 pnpm install
-pnpm dev      # http://localhost:3000
+pnpm dev      # http://localhost:3000/en
 ```
 
 ## How it is built
