@@ -266,7 +266,7 @@
   "legal.privacy": "Privacy",
   "legal.host": "Cloudflare's privacy policy",
   "stats.title": "Help us improve Klopfo?",
-  "stats.text": "We count visits without cookies. If you agree, cookies also show us whether you come back, where you click and where you get stuck, with a recording of your visit. What you type is hidden.",
+  "stats.text": "We count visits without cookies. If you agree, we use cookies to see whether you come back, and we record what you do inside Klopfo, to find where you get stuck. Never your camera, other pages or what you type.",
   "stats.more": "More about this",
   "stats.no": "No, thanks",
   "stats.yes": "Yes, I agree",

@@ -48,7 +48,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Only if you agree",
       text: [
-        "With your consent, PostHog also sets a cookie and saves data in your browser, for up to one year. They hold a random number that recognises you when you come back, not your name. We then also see where you click and scroll, how fast pages load, your approximate location, and a recording of your visit: what was on the screen and how you moved through it. What you type into a field is hidden in the recording.",
+        "With your consent, PostHog also sets a cookie and saves data in your browser, for up to one year. They hold a random number that recognises you when you come back, not your name. We then also see where you click and scroll, how fast pages load, your approximate location, and a recording of your visit: what was on the screen and how you moved through it. What you type into a field is hidden in the recording. It never includes your camera, your microphone or other pages.",
         "Recordings are deleted after 30 days at the latest, the other statistics after up to one year. The legal basis is your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG).",
         "You can take your consent back here at any time. We then delete the cookie and the data in your browser. What was done before stays lawful. Klopfo works the same whatever you choose.",
       ],
@@ -106,7 +106,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Solo si aceptas",
       text: [
-        "Con tu consentimiento, PostHog también guarda una cookie y datos en tu navegador, hasta un año. Contienen un número al azar que te reconoce cuando vuelves, no tu nombre. Así vemos también dónde haces clic y hasta dónde bajas, cuánto tardan en cargar las páginas, tu ubicación aproximada y una grabación de tu visita: qué había en la pantalla y cómo te moviste por ella. Lo que escribes en un campo queda oculto en la grabación.",
+        "Con tu consentimiento, PostHog también guarda una cookie y datos en tu navegador, hasta un año. Contienen un número al azar que te reconoce cuando vuelves, no tu nombre. Así vemos también dónde haces clic y hasta dónde bajas, cuánto tardan en cargar las páginas, tu ubicación aproximada y una grabación de tu visita: qué había en la pantalla y cómo te moviste por ella. Lo que escribes en un campo queda oculto en la grabación. Nunca incluye tu cámara, tu micrófono ni otras páginas.",
         "Las grabaciones se borran como máximo a los 30 días; las demás estadísticas, como máximo al año. La base legal es tu consentimiento (art. 6.1.a del RGPD y § 25.1 TDDDG).",
         "Puedes retirar tu consentimiento aquí cuando quieras. Entonces borramos la cookie y los datos de tu navegador. Lo hecho hasta ese momento sigue siendo lícito. Klopfo funciona igual, elijas lo que elijas.",
       ],
@@ -164,7 +164,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     {
       title: "Nur wenn du zustimmst",
       text: [
-        "Mit deiner Einwilligung setzt PostHog auch ein Cookie und speichert Daten in deinem Browser, bis zu einem Jahr lang. Sie enthalten eine zufällige Nummer, die dich bei deinem nächsten Besuch wiedererkennt, nicht deinen Namen. Dann sehen wir auch, wo du klickst und wie weit du scrollst, wie schnell die Seiten laden, deinen ungefähren Standort und eine Aufzeichnung deines Besuchs: was auf dem Bildschirm war und wie du dich darin bewegt hast. Was du in ein Feld eintippst, ist in der Aufzeichnung verborgen.",
+        "Mit deiner Einwilligung setzt PostHog auch ein Cookie und speichert Daten in deinem Browser, bis zu einem Jahr lang. Sie enthalten eine zufällige Nummer, die dich bei deinem nächsten Besuch wiedererkennt, nicht deinen Namen. Dann sehen wir auch, wo du klickst und wie weit du scrollst, wie schnell die Seiten laden, deinen ungefähren Standort und eine Aufzeichnung deines Besuchs: was auf dem Bildschirm war und wie du dich darin bewegt hast. Was du in ein Feld eintippst, ist in der Aufzeichnung verborgen. Kamera, Mikrofon und andere Seiten sind nie dabei.",
         "Aufzeichnungen werden spätestens nach 30 Tagen gelöscht, die übrige Statistik nach bis zu einem Jahr. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG).",
         "Du kannst deine Einwilligung hier jederzeit widerrufen. Dann löschen wir das Cookie und die Daten in deinem Browser. Was bis dahin geschehen ist, bleibt rechtmäßig. Klopfo funktioniert gleich, egal wie du dich entscheidest.",
       ],
