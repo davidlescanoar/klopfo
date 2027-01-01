@@ -26,6 +26,13 @@ for (const [lang, names] of Object.entries(NAMES)) {
   });
 }
 
+test("the privacy page names every company that receives data", async ({ request }) => {
+  for (const lang of Object.keys(NAMES)) {
+    const html = await (await request.get(`/${lang}/privacy`)).text();
+    for (const company of ["Netlify, Inc.", "PostHog, Inc.", "Zoho Corporation GmbH"]) expect(html).toContain(company);
+  }
+});
+
 test("changing the language stays on the same legal page", async ({ page }) => {
   await page.goto("/en/privacy");
   await page.getByRole("button", { name: "Language" }).click();

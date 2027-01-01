@@ -7,7 +7,7 @@ interface Section {
   choice?: true;
 }
 
-export const UPDATED = "2026-12-31";
+export const UPDATED = "2027-01-01";
 export const HOST_PRIVACY = "https://www.netlify.com/privacy/";
 
 /** Kept apart from the interface texts, so that the browser does not download it with every page. */
@@ -50,7 +50,8 @@ export const PRIVACY: Record<Lang, Section[]> = {
       title: "When you write to us",
       text: [
         "If you use the contact form or send an e-mail, we use your address and your message only to answer you (Art. 6(1)(f) GDPR, or (b) when it is about a contract). Messages from the form are stored at Netlify and forwarded to our mailbox.",
-        "We delete them at the latest 6 months after the last message, unless the law requires us to keep them. You can ask us to delete them earlier.",
+        "Our mailbox is at Zoho (Zoho Corporation GmbH, Germany), in its EU data centre. Zoho states that data may also be processed in other countries where it operates, for example for support, and that it then uses contracts based on the EU standard contractual clauses.",
+        "We delete messages at the latest 6 months after the last message, unless the law requires us to keep them. You can ask us to delete them earlier.",
       ],
     },
     {
@@ -99,7 +100,8 @@ export const PRIVACY: Record<Lang, Section[]> = {
       title: "Cuando nos escribes",
       text: [
         "Si usas el formulario de contacto o envías un correo, usamos tu dirección y tu mensaje solo para responderte (art. 6.1.f del RGPD, o 6.1.b si se trata de un contrato). Los mensajes del formulario se guardan en Netlify y se reenvían a nuestro correo.",
-        "Los borramos como máximo 6 meses después del último mensaje, salvo que la ley nos obligue a conservarlos. Puedes pedirnos que los borremos antes.",
+        "Nuestro correo está en Zoho (Zoho Corporation GmbH, Alemania), en su centro de datos de la UE. Zoho declara que los datos también pueden tratarse en otros países donde opera, por ejemplo para dar soporte, y que en ese caso usa contratos basados en las cláusulas contractuales tipo de la UE.",
+        "Borramos los mensajes como máximo 6 meses después del último mensaje, salvo que la ley nos obligue a conservarlos. Puedes pedirnos que los borremos antes.",
       ],
     },
     {
@@ -148,7 +150,8 @@ export const PRIVACY: Record<Lang, Section[]> = {
       title: "Wenn du uns schreibst",
       text: [
         "Wenn du das Kontaktformular nutzt oder eine E-Mail schickst, verwenden wir deine Adresse und deine Nachricht nur, um dir zu antworten (Art. 6 Abs. 1 lit. f DSGVO oder lit. b, wenn es um einen Vertrag geht). Nachrichten aus dem Formular werden bei Netlify gespeichert und an unser Postfach weitergeleitet.",
-        "Wir löschen sie spätestens 6 Monate nach der letzten Nachricht, außer wenn wir sie gesetzlich aufbewahren müssen. Du kannst uns bitten, sie früher zu löschen.",
+        "Unser Postfach liegt bei Zoho (Zoho Corporation GmbH, Deutschland), im Rechenzentrum in der EU. Zoho gibt an, dass Daten auch in anderen Ländern verarbeitet werden können, in denen Zoho tätig ist, zum Beispiel für den Support, und dass dann Verträge auf Grundlage der Standardvertragsklauseln der EU gelten.",
+        "Wir löschen Nachrichten spätestens 6 Monate nach der letzten Nachricht, außer wenn wir sie gesetzlich aufbewahren müssen. Du kannst uns bitten, sie früher zu löschen.",
       ],
     },
     {
