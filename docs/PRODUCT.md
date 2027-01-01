@@ -1,10 +1,14 @@
 # Product
 
 ## Audience
-International professionals looking for work in Germany, whether or not they receive unemployment benefits.
+International professionals looking for work, whether or not they receive unemployment benefits.
 The AI is evaluated on IT postings first, because that is where we have data. **The app is designed for non-technical people**: no words like "RAG", "MCP" or "token" in the interface.
 
+**Klopfo is not only for Germany.** Germany is the first country, because its rules and examples are what the app knows today; others follow one at a time. Names, slogans and headlines never mention a country. Where a rule or an example belongs to one, the app says so.
+
 ## Promise
+> **Your job search copilot.**
+>
 > Know which jobs you can really get, apply without losing track, and turn what you are missing into a plan.
 
 ## Differentiators, in order
@@ -12,7 +16,7 @@ The AI is evaluated on IT postings first, because that is where we have data. **
 2. **A tracker that fills itself.** Forward a confirmation e-mail: the application is marked as sent, the proof is stored, and it appears in the proof-of-applications report (*Nachweis der Eigenbemühungen*).
 3. **Reminders worth money.** An interview invitation triggers: "Ask for travel reimbursement before you buy the ticket", with a draft.
 4. **From gap to plan.** Your own saved postings show what to learn. It becomes a goal, steps, and a summary for a *Bildungsgutschein* conversation.
-5. **Interview practice at your German level.** Role-specific questions, answers built from your facts, practice in German, explanations in your language.
+5. **Interview practice at your level.** Role-specific questions, answers built from your facts, practice in the language of the job, explanations in your language.
 
 The *Nachweis* is included, but it is not the main message: other products already do it well.
 

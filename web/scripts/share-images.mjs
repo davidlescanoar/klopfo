@@ -8,6 +8,7 @@ const CSS = `
   .site .intro { grid-template-columns: 1fr 480px; gap: 48px; }
   .brand { font-size: 2.25rem; }
   .pitch h1 { font-size: 3.4rem; }
+  .pitch .what { font-size: 1.5rem; }
   .lang, .pitch .lead, .pitch .btn, .pitch .small, .sample > .label, .sample .choice, .sample .quote,
   .sample .translation, .sample-note, .site main > section, .site-foot { display: none; }
   html, body { overflow: hidden; }

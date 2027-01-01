@@ -2,9 +2,9 @@ import { check, chooseLanguage } from "./check";
 import { expect, test } from "./fixtures";
 
 const TITLES = {
-  en: "Know which jobs in Germany you can really get",
-  es: "Descubre a qué trabajos en Alemania puedes entrar de verdad",
-  de: "Sieh, welche Jobs in Deutschland du wirklich bekommen kannst",
+  en: "Know which jobs you can really get",
+  es: "Descubre a qué trabajos puedes entrar de verdad",
+  de: "Sieh, welche Jobs du wirklich bekommen kannst",
 };
 
 for (const [locale, lang] of [
@@ -33,6 +33,20 @@ test("the page arrives written, so search engines and link previews can read it"
   }
   expect((await request.get("/fr")).status()).toBe(404);
 });
+
+for (const [lang, [what, where]] of Object.entries({
+  en: ["Your job search copilot", "examples are from Germany"],
+  es: ["Tu copiloto para buscar trabajo", "ejemplos son de Alemania"],
+  de: ["Dein Copilot für die Jobsuche", "Beispiele sind aus Deutschland"],
+})) {
+  test(`it says what Klopfo is, and where its examples are from: ${lang}`, async ({ page }) => {
+    await page.goto(`/${lang}`);
+    await expect(page.locator(".pitch")).toContainText(what);
+    // Klopfo is not tied to one country. Only the examples are.
+    await expect(page.locator(".pitch")).not.toContainText(/German|alem[aá]n|Deutsch/i);
+    await expect(page.locator(".stages")).toContainText(where);
+  });
+}
 
 test("the demo opens in the language chosen on the landing page", async ({ page }) => {
   await page.goto("/en");

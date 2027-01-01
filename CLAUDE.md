@@ -1,6 +1,7 @@
 # Klopfo: instructions for Claude
 
-Job search copilot for international professionals in Germany, on the computer and on the phone.
+Job search copilot for international professionals, on the computer and on the phone.
+**It is not only for Germany.** Germany is the first country with rules and examples; names, slogans and headlines never tie Klopfo to one country.
 It is meant to be David's own tool, a portfolio project, and a product with many users that can charge later.
 
 ## Start of every session

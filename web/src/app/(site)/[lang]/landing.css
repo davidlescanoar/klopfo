@@ -22,6 +22,11 @@
   font-size: 1.5rem;
   letter-spacing: -0.02em;
 }
+.pitch .what {
+  margin-bottom: 8px;
+  color: var(--main);
+  font-weight: 600;
+}
 .pitch .btn {
   min-height: 52px;
   margin-top: 22px;

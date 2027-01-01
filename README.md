@@ -1,6 +1,6 @@
 # Klopfo
 
-**Know which jobs you can really get in Germany, apply without losing track, and turn what you are missing into a plan.**
+**Know which jobs you can really get, apply without losing track, and turn what you are missing into a plan.**
 
 A job search copilot for international professionals, on the computer and on the phone. The name comes from the German *klopfen*, to knock on a door.
 
@@ -9,7 +9,7 @@ A job search copilot for international professionals, on the computer and on the
 | ![Example postings, each with its answer](docs/images/examples.png) | ![The answer "Not now", with the sentence that decided it](docs/images/not-now.png) | ![One main task for today](docs/images/today.png) | ![Applications grouped by whose turn it is](docs/images/applications.png) |
 
 ## The problem
-Job postings in Germany hide what decides an application: the real language level, whether a degree is mandatory, and whether a work permit is needed. People from abroad apply for months to jobs they could never get, and miss ones they could.
+Job postings hide what decides an application: the real language level, whether a degree is mandatory, and whether a work permit is needed. People from abroad apply for months to jobs they could never get, and miss ones they could.
 
 ## What it does
 - **Says yes, maybe or not now**, and shows the exact sentence behind the answer, translated.

@@ -31,6 +31,7 @@ export function Landing({ lang }: { lang: Lang }) {
     <SiteFrame lang={lang}>
       <div className="intro">
         <div className="pitch">
+          <p className="what">{t("landing.what")}</p>
           <h1>{t("landing.title")}</h1>
           <p className="lead">{t("landing.lead")}</p>
           <Link className="btn pri" href={`/check?lang=${lang}`}>

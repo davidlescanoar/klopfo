@@ -6,7 +6,7 @@ import "../globals.css";
 
 export const metadata: Metadata = {
   title: "Klopfo (demo)",
-  description: "Demo with invented data: see which jobs in Germany you can really get.",
+  description: "Demo with invented data: see which jobs you can really get.",
   robots: { index: false },
 };
 

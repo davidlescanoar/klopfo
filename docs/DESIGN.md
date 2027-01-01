@@ -103,7 +103,7 @@ A message with Undo stays 8 seconds; without Undo, 3 seconds.
 - **Phone (390 px):** content, then a fixed bottom bar. On a result, the door sits next to the answer so that the highlighted sentence fits on the first screen, also at 375 × 667, and Discard and Save sit above the bar. Details open in a bottom sheet.
 - **Computer (from 960 px):** sidebar of 232 px and two columns. A requirement opens in place; messages and the report open in a dialog, with the original and its translation side by side.
 - **Small laptop (960 to 1199 px):** the answer narrows to 300 px so the sentence and the climb stay readable. **Large monitor:** the content stays at 1180 px, centred.
-- **Landing page:** no sidebar, 1120 px at most. The product is the picture: a real answer with its sentence, not an illustration or a slogan. It says what works today and what does not. The German level can be changed right there: the door and the answer follow. It ends with a second way into the demo.
+- **Landing page:** no sidebar, 1120 px at most. One short line above the title says what Klopfo is. The product is the picture: a real answer with its sentence, not an illustration. It says what works today and what does not. The German level can be changed right there: the door and the answer follow. It ends with a second way into the demo.
 - Check 360, 390, 1024, 1280 and 1920 px, light and dark, in the three languages. German is usually where a layout breaks.
 
 ## Components
